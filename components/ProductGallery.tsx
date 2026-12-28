@@ -8,7 +8,7 @@ export function ProductGallery({ images, name }: { images: string[]; name: strin
 
   return (
     <div>
-      <div className="relative aspect-square overflow-hidden rounded-3xl border border-[#cde5f2] bg-white sm:aspect-4/3 lg:aspect-square">
+      <div className="relative aspect-square overflow-hidden rounded-3xl border border-[#d9e8ea] bg-white sm:aspect-4/3 lg:aspect-square">
         <Image
           key={images[active]}
           src={images[active]}
@@ -30,7 +30,7 @@ export function ProductGallery({ images, name }: { images: string[]; name: strin
               aria-label={`Show photo ${index + 1}`}
               aria-pressed={index === active}
               className={`relative aspect-square overflow-hidden rounded-xl border-2 bg-white transition-colors ${
-                index === active ? "border-[#0284c7]" : "border-[#dceff8] hover:border-[#8fcbe8]"
+                index === active ? "border-[#007c8c]" : "border-[#e3eeef] hover:border-[#8cc9cd]"
               }`}
             >
               <Image src={src} alt="" fill sizes="96px" className="object-cover" />

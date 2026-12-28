@@ -1,18 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f3fafe;
-  --foreground: #0b2d48;
+  --background: #f5fafa;
+  --foreground: #16343b;
 
-  /* Aqua-Luxe Minimal Palette (Brochure DNA + Modern Restraint) */
-  --aqua-ink: #0b2d48;
-  --aqua-muted: #42647d;
-  --aqua-canvas: #f3fafe;
-  --aqua-mist: #e5f4fb;
-  --aqua-border: #cde5f2;
-  --aqua-accent: #0284c7;
-  --aqua-cyan: #0891b2;
-  --aqua-ocean-deep: #0a3a57;
+  /* Light palette: soft ink on near-white, teal as the only accent */
+  --aqua-ink: #16343b;
+  --aqua-canvas: #f5fafa;
 }
 
 @theme inline {
@@ -20,6 +14,21 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-plus-jakarta), var(--font-inter), system-ui, sans-serif;
   --font-body: var(--font-inter), system-ui, sans-serif;
+
+  --animate-marquee: marquee var(--duration) linear infinite;
+  --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(calc(-100% - var(--gap)));
+    }
+  }
+
+  @keyframes marquee-vertical {
+    to {
+      transform: translateY(calc(-100% - var(--gap)));
+    }
+  }
 }
 
 html {
@@ -35,59 +44,211 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Crisp glacial-aqua minimal card */
+/* Minimal white card */
 .card-aqua {
   background: #ffffff;
-  border: 1px solid rgba(14, 116, 168, 0.14);
+  border: 1px solid #d9e8ea;
   border-radius: 1.25rem;
-  box-shadow: 0 2px 10px -4px rgba(11, 45, 72, 0.05);
-  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .card-aqua:hover {
-  border-color: rgba(2, 132, 199, 0.36);
-  box-shadow: 0 18px 36px -16px rgba(2, 132, 199, 0.2);
-  transform: translateY(-2px);
+  border-color: #8cc9cd;
+  box-shadow: 0 10px 24px -16px rgba(22, 52, 59, 0.25);
 }
 
-/* Frosted ice-aqua navigation glass */
+/* Navigation bar */
 .nav-aqua-glass {
-  background: rgba(244, 250, 254, 0.84);
+  background: rgba(255, 255, 255, 0.98);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
 }
 
-/* Refined brochure-inspired aqua CTA button */
+/* Primary button */
 .btn-aqua {
-  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 52%, #0c4a6e 100%);
-  box-shadow: 0 8px 20px -8px rgba(2, 132, 199, 0.55);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  background: #007c8c;
+  transition: background-color 0.2s ease;
 }
 
 .btn-aqua:hover {
-  filter: brightness(1.05);
-  box-shadow: 0 12px 26px -8px rgba(2, 132, 199, 0.65);
-  transform: translateY(-1px);
+  background: #006a78;
 }
 
-/* Luminous glacial aqua hero atmosphere */
-.hero-aqua-atmosphere {
-  background:
-    radial-gradient(70% 60% at 80% 10%, rgba(56, 189, 248, 0.16) 0%, transparent 65%),
-    radial-gradient(50% 50% at 12% 85%, rgba(6, 182, 212, 0.1) 0%, transparent 70%),
-    linear-gradient(180deg, #eef8fd 0%, #f5fbfe 60%, #ffffff 100%);
+/* Pale aqua light behind page intros, clearing to white */
+.hero-aqua {
+  background: linear-gradient(180deg, #e3f6f8 0, #f3fbfc 22rem, #ffffff 46rem);
 }
 
-/* Deep clear-ocean marine gradient section */
-.ocean-marine-surface {
-  background:
-    radial-gradient(65% 80% at 85% 15%, rgba(34, 211, 238, 0.14) 0%, transparent 65%),
-    radial-gradient(50% 60% at 10% 90%, rgba(14, 165, 233, 0.16) 0%, transparent 65%),
-    linear-gradient(145deg, #082e46 0%, #0b4668 55%, #0a5f7d 100%);
+/* Water photo: tinted aqua, faint behind text on the left, dissolving downwards */
+.water-backdrop {
+  -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 45%, transparent 100%);
 }
 
-/* Soft water-splash edge fade for editorial hero restraint */
-.splash-fade-mask {
-  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.18) 55%, transparent 100%);
-  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.18) 55%, transparent 100%);
+.water-splash {
+  opacity: 0.75;
+  mix-blend-mode: multiply;
+  filter: hue-rotate(-16deg) saturate(1.7) brightness(1.07);
+  -webkit-mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.18) 0%, rgb(0 0 0 / 0.26) var(--clear, 40%), #000 var(--full, 68%));
+  mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.18) 0%, rgb(0 0 0 / 0.26) var(--clear, 40%), #000 var(--full, 68%));
+}
+
+.water-splash-band {
+  --clear: 52%;
+  --full: 82%;
+}
+
+.water-splash-faint {
+  opacity: 0.22;
+}
+
+@media (max-width: 1023px) {
+  .water-splash-hero,
+  .water-splash-band {
+    opacity: 0.32;
+  }
+}
+
+/* Drops are softer behind the hero text and clear before the next section */
+.hero-droplets {
+  -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%), linear-gradient(90deg, rgb(0 0 0 / 0.45) 45%, #000 60%);
+  mask-image: linear-gradient(180deg, #000 70%, transparent 100%), linear-gradient(90deg, rgb(0 0 0 / 0.45) 45%, #000 60%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+@media (max-width: 1023px) {
+  .hero-droplets {
+    opacity: 0.6;
+  }
+}
+
+/* Logos on a 3D ring; cards are placed by LogoRing in multiples of --card */
+.logo-ring {
+  --card: clamp(11.5rem, 19vw, 16.5rem);
+  height: calc(var(--card) * 0.95);
+  perspective: calc(var(--card) * 5.5);
+  touch-action: pan-y;
+}
+
+.logo-ring-card {
+  width: var(--card);
+  height: calc(var(--card) * 0.72);
+  margin: calc(var(--card) * -0.36) 0 0 calc(var(--card) * -0.5);
+}
+
+/* Customers along the winding stream; CustomerStream supplies the positions */
+.stream-node,
+.stream-stop {
+  position: absolute;
+  top: var(--y-narrow);
+  left: 0;
+  right: 0;
+  height: 0;
+}
+
+.stream-disc {
+  position: absolute;
+  left: calc(2.5rem + var(--x-narrow));
+  display: flex;
+  width: 4.75rem;
+  height: 4.75rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid #cfe5e7;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #526b72;
+  transform: translate(-50%, -50%);
+  transition: background-color 0.5s ease, border-color 0.5s ease, color 0.5s ease;
+}
+
+[data-reached] > .stream-disc {
+  border-color: #ffffff;
+  background: #007c8c;
+  color: #ffffff;
+  box-shadow: 0 10px 28px -8px rgba(0, 124, 140, 0.55);
+}
+
+.stream-count {
+  position: absolute;
+  left: 6.5rem;
+  transform: translateY(-50%);
+}
+
+.stream-drop {
+  position: absolute;
+  left: calc(2.5rem + var(--x-narrow));
+  width: 0.875rem;
+  height: 0.875rem;
+  border: 3px solid #007c8c;
+  border-radius: 50%;
+  background: #ffffff;
+  transform: translate(-50%, -50%);
+  transition: transform 0.45s cubic-bezier(0.3, 1.6, 0.6, 1);
+}
+
+.stream-text {
+  position: absolute;
+  left: 5rem;
+  right: 0;
+  transform: translateY(-50%);
+  transition: opacity 0.6s ease, translate 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (min-width: 768px) {
+  .stream-node,
+  .stream-stop {
+    top: var(--y);
+  }
+
+  .stream-disc {
+    left: calc(50% + var(--x));
+    width: 7rem;
+    height: 7rem;
+  }
+
+  .stream-count {
+    left: calc(50% + var(--x) + 5rem);
+  }
+
+  .stream-drop {
+    left: calc(50% + var(--x));
+  }
+
+  .stream-stop[data-side="left"] .stream-text {
+    left: 0;
+    right: calc(50% + 7rem);
+    text-align: right;
+  }
+
+  .stream-stop[data-side="right"] .stream-text {
+    left: calc(50% + 7rem);
+  }
+}
+
+/* Hidden until the water arrives, but only where scripts run and motion is welcome */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .stream-water {
+    clip-path: inset(0 0 100% 0);
+  }
+
+  .stream-stop:not([data-reached]) .stream-text {
+    opacity: 0;
+    translate: 2rem 0;
+  }
+
+  .stream-stop[data-side="left"]:not([data-reached]) .stream-text {
+    translate: -2rem 0;
+  }
+
+  .stream-stop:not([data-reached]) .stream-drop {
+    transform: translate(-50%, -50%) scale(0);
+  }
+}
+
+:focus-visible {
+  outline: 3px solid #12b5bd;
+  outline-offset: 3px;
 }

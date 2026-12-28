@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Check, Zap, Wrench } from "lucide-react";
+import { WaterBackdrop } from "@/components/WaterBackdrop";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { PhonePill, SectionHeader } from "@/components/BrandElements";
@@ -28,18 +29,18 @@ export default function IndustrialSolutionsPage() {
       <Navbar />
       <main className="flex-1">
         {/* Intro Hero */}
-        <section className="hero-aqua-atmosphere border-b border-[#d5ecf7] py-14 sm:py-20">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <section className="hero-aqua relative border-b border-[#d9e8ea] py-14 sm:py-20">
+          <WaterBackdrop />
+          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
               <div className="lg:col-span-6 space-y-6">
-                <p className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0891b2]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#06b6d4]" />
+                <p className="inline-flex items-center gap-2 text-sm font-semibold text-[#007c8c]">
                   Industrial Engineering
                 </p>
-                <h1 className="font-sans text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.08] text-[#0b2d48]">
+                <h1 className="font-sans text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.08] text-[#16343b]">
                   Industrial RO, DM, ETP &amp; STP Systems
                 </h1>
-                <p className="text-base leading-relaxed text-[#42647d]">
+                <p className="text-base leading-relaxed text-[#4a636a]">
                   Custom-engineered water and wastewater plants from <strong>100 LPH to 20,000 LPH</strong>, designed, commissioned, and supported with stocked spares across Tamil Nadu.
                 </p>
                 <div className="flex flex-wrap gap-3">
@@ -52,7 +53,7 @@ export default function IndustrialSolutionsPage() {
                 </div>
               </div>
               <div className="lg:col-span-6">
-                <div className="rounded-2xl overflow-hidden border border-[#bfe2f3] shadow-lg">
+                <div className="rounded-2xl overflow-hidden border border-[#d9e8ea] shadow-lg">
                   <div className="relative aspect-16/10">
                     <Image
                       src="/images/hero-industrial-ro.jpg"
@@ -70,7 +71,7 @@ export default function IndustrialSolutionsPage() {
         </section>
 
         {/* Industrial RO Range */}
-        <section id="industrial-ro" className="scroll-mt-20 py-20 bg-[#f3fafe] border-b border-[#dceff8]">
+        <section id="industrial-ro" className="scroll-mt-20 py-20 bg-[#f5fafa] border-b border-[#e3eeef]">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <SectionHeader
               eyebrow="Reverse Osmosis &amp; Demineralization"
@@ -82,7 +83,7 @@ export default function IndustrialSolutionsPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {PLANT_CAPACITIES.map((p) => (
                 <div key={p.cap} className="card-aqua overflow-hidden flex flex-col">
-                  <div className="h-52 bg-linear-to-b from-[#f0f9fd] to-[#e4f3fa] border-b border-[#d5ecf7] p-4 flex items-center justify-center">
+                  <div className="h-52 bg-[#f5fafa] border-b border-[#d9e8ea] p-4 flex items-center justify-center">
                     <Image
                       src={p.img}
                       alt={`${p.cap} Industrial Plant`}
@@ -92,12 +93,12 @@ export default function IndustrialSolutionsPage() {
                     />
                   </div>
                   <div className="p-6 flex-1 flex flex-col">
-                    <h3 className="font-sans text-xl font-bold text-[#0b2d48]">{p.cap}</h3>
-                    <p className="mt-2 text-sm text-[#42647d] flex-1">{p.desc}</p>
+                    <h3 className="font-sans text-xl font-bold text-[#16343b]">{p.cap}</h3>
+                    <p className="mt-2 text-sm text-[#4a636a] flex-1">{p.desc}</p>
                     <QuickQuoteButton
                       productName={`${p.cap} Industrial Water Plant`}
                       label="Request Quote"
-                      className="mt-5 w-full rounded-xl border border-[#cde5f2] bg-[#f4fafe] hover:bg-[#0284c7] hover:border-[#0284c7] hover:text-white py-2.5 text-sm font-semibold text-[#0b2d48] transition-colors"
+                      className="mt-5 w-full rounded-xl border border-[#d9e8ea] bg-[#f7fbfb] hover:bg-[#007c8c] hover:border-[#007c8c] hover:text-white py-2.5 text-sm font-semibold text-[#16343b] transition-colors"
                     />
                   </div>
                 </div>
@@ -107,7 +108,7 @@ export default function IndustrialSolutionsPage() {
         </section>
 
         {/* ETP & STP */}
-        <section id="etp-stp" className="scroll-mt-20 py-20 bg-white border-b border-[#dceff8]">
+        <section id="etp-stp" className="scroll-mt-20 py-20 bg-white border-b border-[#e3eeef]">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <SectionHeader
               eyebrow="Wastewater Engineering"
@@ -118,7 +119,7 @@ export default function IndustrialSolutionsPage() {
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               <div className="card-aqua overflow-hidden flex flex-col">
-                <div className="relative h-64 w-full bg-[#e4f3fa] border-b border-[#d5ecf7]">
+                <div className="relative h-64 w-full bg-[#d9f0f0] border-b border-[#d9e8ea]">
                   <Image
                     src="/images/products/etp-plant.jpg"
                     alt="Effluent Treatment Plant ETP"
@@ -128,19 +129,19 @@ export default function IndustrialSolutionsPage() {
                   />
                 </div>
                 <div className="p-6 sm:p-7 space-y-4">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0891b2]">
+                  <p className="text-sm font-semibold text-[#007c8c]">
                     Industrial Effluent
                   </p>
-                  <h3 className="font-sans text-2xl font-bold text-[#0b2d48]">
+                  <h3 className="font-sans text-2xl font-bold text-[#16343b]">
                     Effluent Treatment Plant (ETP)
                   </h3>
-                  <ul className="space-y-2 text-sm text-[#42647d]">
+                  <ul className="space-y-2 text-sm text-[#4a636a]">
                     <li className="flex items-start gap-2.5">
-                      <Check className="h-4 w-4 text-[#0284c7] shrink-0 mt-0.5" />
+                      <Check className="h-4 w-4 text-[#007c8c] shrink-0 mt-0.5" />
                       <span>Treats industrial wastewater for safe environmental release or process reuse.</span>
                     </li>
                     <li className="flex items-start gap-2.5">
-                      <Check className="h-4 w-4 text-[#0284c7] shrink-0 mt-0.5" />
+                      <Check className="h-4 w-4 text-[#007c8c] shrink-0 mt-0.5" />
                       <span>Combines physical, chemical, and biological contaminant removal stages.</span>
                     </li>
                   </ul>
@@ -155,7 +156,7 @@ export default function IndustrialSolutionsPage() {
               </div>
 
               <div className="card-aqua overflow-hidden flex flex-col">
-                <div className="relative h-64 w-full bg-[#e4f3fa] border-b border-[#d5ecf7]">
+                <div className="relative h-64 w-full bg-[#d9f0f0] border-b border-[#d9e8ea]">
                   <Image
                     src="/images/products/stp-plant.jpg"
                     alt="Sewage Treatment Plant STP"
@@ -165,19 +166,19 @@ export default function IndustrialSolutionsPage() {
                   />
                 </div>
                 <div className="p-6 sm:p-7 space-y-4">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0891b2]">
+                  <p className="text-sm font-semibold text-[#007c8c]">
                     Domestic &amp; Institutional Sewage
                   </p>
-                  <h3 className="font-sans text-2xl font-bold text-[#0b2d48]">
+                  <h3 className="font-sans text-2xl font-bold text-[#16343b]">
                     Sewage Treatment Plant (STP)
                   </h3>
-                  <ul className="space-y-2 text-sm text-[#42647d]">
+                  <ul className="space-y-2 text-sm text-[#4a636a]">
                     <li className="flex items-start gap-2.5">
-                      <Check className="h-4 w-4 text-[#0284c7] shrink-0 mt-0.5" />
+                      <Check className="h-4 w-4 text-[#007c8c] shrink-0 mt-0.5" />
                       <span>Purifies sewage wastewater for safe natural discharge or flushing &amp; gardening reuse.</span>
                     </li>
                     <li className="flex items-start gap-2.5">
-                      <Check className="h-4 w-4 text-[#0284c7] shrink-0 mt-0.5" />
+                      <Check className="h-4 w-4 text-[#007c8c] shrink-0 mt-0.5" />
                       <span>Removes contaminants to protect ecosystems and safeguard public health.</span>
                     </li>
                   </ul>
@@ -195,7 +196,7 @@ export default function IndustrialSolutionsPage() {
         </section>
 
         {/* Heat Pumps */}
-        <section id="heat-pumps" className="scroll-mt-20 py-20 bg-[#f3fafe] border-b border-[#dceff8]">
+        <section id="heat-pumps" className="scroll-mt-20 py-20 bg-[#f5fafa] border-b border-[#e3eeef]">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <SectionHeader
               eyebrow="Energy-Efficient Hot Water"
@@ -206,7 +207,7 @@ export default function IndustrialSolutionsPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="card-aqua p-6">
-                <div className="h-60 rounded-xl bg-linear-to-b from-[#f0f9fd] to-[#e4f3fa] border border-[#d5ecf7] p-3 flex items-center justify-center">
+                <div className="h-60 rounded-xl bg-[#f5fafa] border border-[#d9e8ea] p-3 flex items-center justify-center">
                   <Image
                     src="/images/products/heat-pump-racold.jpg"
                     alt="Ariston Racold Heat Pump, Only 30% Energy Consumption"
@@ -219,17 +220,17 @@ export default function IndustrialSolutionsPage() {
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-0.5 text-xs font-semibold text-emerald-700">
                     <Zap className="h-3.5 w-3.5" /> Only ~30% Energy Consumption
                   </span>
-                  <h3 className="font-sans text-xl font-bold text-[#0b2d48]">
+                  <h3 className="font-sans text-xl font-bold text-[#16343b]">
                     Ariston / Racold Heat Pump
                   </h3>
-                  <p className="text-sm text-[#42647d]">
+                  <p className="text-sm text-[#4a636a]">
                     High-efficiency heat pump water heaters engineered to cut electricity costs while delivering consistent hot water.
                   </p>
                 </div>
               </div>
 
               <div className="card-aqua p-6">
-                <div className="h-60 rounded-xl bg-linear-to-b from-[#f0f9fd] to-[#e4f3fa] border border-[#d5ecf7] p-3 flex items-center justify-center">
+                <div className="h-60 rounded-xl bg-[#f5fafa] border border-[#d9e8ea] p-3 flex items-center justify-center">
                   <Image
                     src="/images/products/heat-pump-aosmith.jpg"
                     alt="A.O. Smith HPA Series Heat Pump"
@@ -239,13 +240,13 @@ export default function IndustrialSolutionsPage() {
                   />
                 </div>
                 <div className="mt-5 space-y-2">
-                  <span className="inline-flex items-center rounded-full bg-[#e6f4fb] border border-[#bae6fd] px-3 py-0.5 text-xs font-semibold text-[#0369a1]">
+                  <span className="inline-flex items-center rounded-full bg-[#e6f5f5] border border-[#d9e8ea] px-3 py-0.5 text-xs font-semibold text-[#007c8c]">
                     300 &amp; 450 Litre Storage
                   </span>
-                  <h3 className="font-sans text-xl font-bold text-[#0b2d48]">
+                  <h3 className="font-sans text-xl font-bold text-[#16343b]">
                     A.O. Smith HPA Series Heat Pump
                   </h3>
-                  <p className="text-sm text-[#42647d]">
+                  <p className="text-sm text-[#4a636a]">
                     Intelligent adaptive technology suited for apartments, resorts, hospitals, commercial buildings, and industrial heating.
                   </p>
                 </div>
@@ -270,15 +271,15 @@ export default function IndustrialSolutionsPage() {
                   {INDUSTRIAL_SPARES_LIST.map((spare) => (
                     <div
                       key={spare}
-                      className="flex items-center gap-2.5 rounded-xl bg-[#f4fafe] border border-[#cde5f2] px-3.5 py-2.5 text-xs sm:text-sm font-medium text-[#0b2d48]"
+                      className="flex items-center gap-2.5 rounded-xl bg-[#f7fbfb] border border-[#d9e8ea] px-3.5 py-2.5 text-xs sm:text-sm font-medium text-[#16343b]"
                     >
-                      <Check className="h-3.5 w-3.5 text-[#0284c7] shrink-0" />
+                      <Check className="h-3.5 w-3.5 text-[#007c8c] shrink-0" />
                       <span>{spare}</span>
                     </div>
                   ))}
                 </div>
                 <div className="lg:col-span-6 grid grid-cols-2 gap-3">
-                  <div className="rounded-xl border border-[#cde5f2] p-2 bg-[#f4fafe]">
+                  <div className="rounded-xl border border-[#d9e8ea] p-2 bg-[#f7fbfb]">
                     <Image
                       src="/images/products/spares-grid-left.jpg"
                       alt="UF plants, high-pressure pumps, membrane housings, ozonators, UV lights"
@@ -287,7 +288,7 @@ export default function IndustrialSolutionsPage() {
                       className="w-full h-auto object-contain rounded-lg"
                     />
                   </div>
-                  <div className="rounded-xl border border-[#cde5f2] p-2 bg-[#f4fafe]">
+                  <div className="rounded-xl border border-[#d9e8ea] p-2 bg-[#f7fbfb]">
                     <Image
                       src="/images/products/spares-grid-right.jpg"
                       alt="Multiport valves, dosing pumps, SS tanks, chemicals, rotameters"
@@ -299,9 +300,9 @@ export default function IndustrialSolutionsPage() {
                 </div>
               </div>
 
-              <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#e5f3fa] pt-6">
-                <p className="inline-flex items-center gap-2 text-sm font-semibold text-[#0b2d48]">
-                  <Wrench className="h-4 w-4 text-[#0284c7]" />
+              <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#e8f1f2] pt-6">
+                <p className="inline-flex items-center gap-2 text-sm font-semibold text-[#16343b]">
+                  <Wrench className="h-4 w-4 text-[#007c8c]" />
                   Need urgent spares or scheduled plant maintenance?
                 </p>
                 <QuickQuoteButton

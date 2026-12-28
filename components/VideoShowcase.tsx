@@ -23,7 +23,7 @@ const VIDEOS = [
 
 export function VideoShowcase() {
   return (
-    <section className="border-y border-[#dceff8] bg-[#f3fafe] py-20 sm:py-24">
+    <section className="border-y border-[#e3eeef] bg-[#f5fafa] py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           align="center"
@@ -44,10 +44,10 @@ export function VideoShowcase() {
                 playsInline
                 preload="none"
                 aria-label={video.title}
-                className="aspect-[478/850] h-auto w-full rounded-2xl border border-[#cde5f2] bg-[#0b2d48] object-cover"
+                className="aspect-[478/850] h-auto w-full rounded-2xl border border-[#d9e8ea] bg-[#f5fafa] object-cover"
               />
-              <h3 className="mt-4 font-sans text-base font-bold text-[#0b2d48]">{video.title}</h3>
-              <p className="mt-1 text-sm leading-relaxed text-[#42647d]">{video.description}</p>
+              <h3 className="mt-4 font-sans text-base font-bold text-[#16343b]">{video.title}</h3>
+              <p className="mt-1 text-sm leading-relaxed text-[#4a636a]">{video.description}</p>
             </li>
           ))}
         </ul>

@@ -65,12 +65,12 @@ export function ContactFormClient() {
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
             <CheckCircle2 className="h-6 w-6" />
           </div>
-          <h3 className="text-2xl font-bold text-[#0b2d48]">
+          <h3 className="text-2xl font-bold text-[#16343b]">
             Inquiry Ready on WhatsApp
           </h3>
-          <p className="text-sm text-[#42647d] max-w-md mx-auto">
-            Thank you, <strong className="text-[#0b2d48]">{name}</strong>. Send the pre-filled message in WhatsApp to connect directly with our {office} team, or call{" "}
-            <a href={COMPANY.phoneHref} className="font-semibold text-[#0284c7] underline">
+          <p className="text-sm text-[#4a636a] max-w-md mx-auto">
+            Thank you, <strong className="text-[#16343b]">{name}</strong>. Send the pre-filled message in WhatsApp to connect directly with our {office} team, or call{" "}
+            <a href={COMPANY.phoneHref} className="font-semibold text-[#007c8c] underline">
               {COMPANY.phone}
             </a>
             .
@@ -90,20 +90,20 @@ export function ContactFormClient() {
         </div>
       ) : (
         <>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0891b2]">
+          <p className="text-sm font-semibold text-[#007c8c]">
             Consultation &amp; Water Testing
           </p>
-          <h2 className="mt-1.5 text-2xl font-bold tracking-tight text-[#0b2d48]">
+          <h2 className="mt-1.5 text-2xl font-bold tracking-tight text-[#16343b]">
             Send Your Requirement
           </h2>
-          <p className="mt-1.5 text-sm text-[#42647d]">
+          <p className="mt-1.5 text-sm text-[#4a636a]">
             Tell us about your home purifier, softener, heat pump, Kangen Water® demo, or plant capacity requirement.
           </p>
 
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-[#0b2d48] mb-1.5">
+                <label className="block text-xs font-semibold text-[#16343b] mb-1.5">
                   Full Name *
                 </label>
                 <input
@@ -112,11 +112,11 @@ export function ContactFormClient() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Enter your name"
-                  className="w-full rounded-xl border border-[#cde5f2] bg-[#f4fafe] px-3.5 py-2.5 text-sm text-[#0b2d48] focus:border-[#0284c7] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#38bdf8]/25"
+                  className="w-full rounded-xl border border-[#d9e8ea] bg-[#f7fbfb] px-3.5 py-2.5 text-sm text-[#16343b] focus:border-[#007c8c] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#007c8c]/25"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-[#0b2d48] mb-1.5">
+                <label className="block text-xs font-semibold text-[#16343b] mb-1.5">
                   Mobile Number *
                 </label>
                 <input
@@ -125,14 +125,14 @@ export function ContactFormClient() {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="10-digit mobile"
-                  className="w-full rounded-xl border border-[#cde5f2] bg-[#f4fafe] px-3.5 py-2.5 text-sm text-[#0b2d48] focus:border-[#0284c7] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#38bdf8]/25"
+                  className="w-full rounded-xl border border-[#d9e8ea] bg-[#f7fbfb] px-3.5 py-2.5 text-sm text-[#16343b] focus:border-[#007c8c] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#007c8c]/25"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-[#0b2d48] mb-1.5">
+                <label className="block text-xs font-semibold text-[#16343b] mb-1.5">
                   Product / Service
                 </label>
                 <Select value={topic} onValueChange={setTopic}>
@@ -149,7 +149,7 @@ export function ContactFormClient() {
                 </Select>
               </div>
               <div>
-                <label className="block text-xs font-semibold text-[#0b2d48] mb-1.5">
+                <label className="block text-xs font-semibold text-[#16343b] mb-1.5">
                   Nearest Branch
                 </label>
                 <Select value={office} onValueChange={setOffice}>
@@ -168,7 +168,7 @@ export function ContactFormClient() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#0b2d48] mb-1.5">
+              <label className="block text-xs font-semibold text-[#16343b] mb-1.5">
                 Requirement Details
               </label>
               <textarea
@@ -176,7 +176,7 @@ export function ContactFormClient() {
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Water source (borewell/corporation), daily capacity needed, or service request..."
-                className="w-full rounded-xl border border-[#cde5f2] bg-[#f4fafe] px-3.5 py-2.5 text-sm text-[#0b2d48] focus:border-[#0284c7] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#38bdf8]/25"
+                className="w-full rounded-xl border border-[#d9e8ea] bg-[#f7fbfb] px-3.5 py-2.5 text-sm text-[#16343b] focus:border-[#007c8c] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#007c8c]/25"
               />
             </div>
 
@@ -190,9 +190,9 @@ export function ContactFormClient() {
               </button>
               <a
                 href={COMPANY.phoneHref}
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-[#b5d9ec] hover:border-[#0284c7] bg-white px-6 py-3 text-sm font-semibold text-[#0b2d48] transition-colors"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-[#bfdcdf] hover:border-[#007c8c] bg-white px-6 py-3 text-sm font-semibold text-[#16343b] transition-colors"
               >
-                <Phone className="h-4 w-4 text-[#0284c7]" />
+                <Phone className="h-4 w-4 text-[#007c8c]" />
                 Call {COMPANY.phone}
               </a>
             </div>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { WaterBackdrop } from "@/components/WaterBackdrop";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { SectionHeader } from "@/components/BrandElements";
@@ -35,8 +36,9 @@ export default function ProductsPage({
   return (
     <>
       <Navbar />
-      <main className="flex-1 bg-[#f3fafe] py-14 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <main className="hero-aqua relative flex-1 py-14 sm:py-20">
+        <WaterBackdrop />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
             eyebrow="Product Catalog"
             title="Purifiers, Plants &amp; Spares"
@@ -46,7 +48,7 @@ export default function ProductsPage({
 
           <Suspense
             fallback={
-              <div className="card-aqua p-12 text-center text-sm font-medium text-[#42647d]">
+              <div className="card-aqua p-12 text-center text-sm font-medium text-[#4a636a]">
                 Loading catalog...
               </div>
             }

@@ -13,9 +13,9 @@ export function PhonePill({
 }) {
   const styles =
     variant === "light"
-      ? "bg-white text-[#0b2d48] hover:bg-[#e6f5fc] shadow-sm"
+      ? "bg-white text-[#16343b] hover:bg-[#eaf6f6] shadow-sm"
       : variant === "outline"
-      ? "border border-[#b5d9ec] bg-white/90 text-[#0b2d48] hover:border-[#0284c7] hover:bg-[#f0f9fd]"
+      ? "border border-[#bfdcdf] bg-white/90 text-[#16343b] hover:border-[#007c8c] hover:bg-[#e3f7f7]"
       : "btn-aqua text-white";
 
   return (
@@ -35,14 +35,15 @@ export function SectionHeader({
   title,
   description,
   align = "left",
-  dark = false,
+  as: Heading = "h2",
   className = "",
 }: {
   eyebrow?: string;
   title: string;
   description?: string;
   align?: "left" | "center";
-  dark?: boolean;
+  /** Use "h1" when this is the page's main heading. */
+  as?: "h1" | "h2";
   className?: string;
 }) {
   return (
@@ -53,31 +54,19 @@ export function SectionHeader({
     >
       {eyebrow && (
         <p
-          className={`inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] ${
-            dark ? "text-[#67e8f9]" : "text-[#0284c7]"
-          }`}
+          className="inline-flex items-center gap-2 text-sm font-semibold text-[#007c8c]"
         >
-          <span
-            aria-hidden="true"
-            className={`h-1.5 w-1.5 rounded-full ${
-              dark ? "bg-[#67e8f9]" : "bg-[#06b6d4]"
-            }`}
-          />
           {eyebrow}
         </p>
       )}
-      <h2
-        className={`mt-2.5 font-sans text-3xl sm:text-4xl font-bold tracking-tight leading-[1.14] ${
-          dark ? "text-white" : "text-[#0b2d48]"
-        }`}
+      <Heading
+        className="mt-2.5 font-sans text-3xl sm:text-4xl font-bold tracking-tight leading-[1.14] text-[#16343b]"
       >
         {title}
-      </h2>
+      </Heading>
       {description && (
         <p
-          className={`mt-3.5 text-base leading-relaxed ${
-            dark ? "text-sky-100/80" : "text-[#42647d]"
-          }`}
+          className="mt-3.5 text-base leading-relaxed text-[#4a636a]"
         >
           {description}
         </p>

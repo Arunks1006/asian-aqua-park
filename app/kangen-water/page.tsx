@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Check, Flame, Zap, Clock, IndianRupee } from "lucide-react";
+import { WaterBackdrop } from "@/components/WaterBackdrop";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { PhonePill, SectionHeader } from "@/components/BrandElements";
@@ -17,23 +18,23 @@ export default function KangenWaterPage() {
   return (
     <>
       <Navbar />
-      <main className="flex-1 bg-[#f3fafe] py-14 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-16">
+      <main className="hero-aqua relative flex-1 py-14 sm:py-20">
+        <WaterBackdrop />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-16">
           {/* Clean Editorial Split Header */}
           <div className="card-aqua p-7 sm:p-10 lg:p-12 bg-white">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
               <div className="lg:col-span-6 space-y-5">
-                <p className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0891b2]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#06b6d4]" />
+                <p className="inline-flex items-center gap-2 text-sm font-semibold text-[#007c8c]">
                   Authorized Distributor · ID {COMPANY.kangenDistributorId}
                 </p>
-                <h1 className="font-sans text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.08] text-[#0b2d48]">
+                <h1 className="font-sans text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.08] text-[#16343b]">
                   Kangen Water®
                 </h1>
-                <p className="text-base sm:text-lg font-medium text-[#0284c7]">
+                <p className="text-base sm:text-lg font-medium text-[#007c8c]">
                   Change Your Water. Change Your Life.
                 </p>
-                <p className="text-sm sm:text-base text-[#42647d] leading-relaxed">
+                <p className="text-sm sm:text-base text-[#4a636a] leading-relaxed">
                   Japanese hydrogen-rich alkalized water ionizers (Leveluk K8 &amp; SD501) engineered to produce <strong>5 distinct water types</strong> from pH 2.5 to 11.5 for hydration, cooking, beauty care, and surface hygiene.
                 </p>
                 <div className="flex flex-wrap gap-3 pt-2">
@@ -46,7 +47,7 @@ export default function KangenWaterPage() {
                 </div>
               </div>
               <div className="lg:col-span-6">
-                <div className="rounded-2xl overflow-hidden border border-[#cde5f2] bg-[#0b2d48]">
+                <div className="rounded-2xl overflow-hidden border border-[#d9e8ea] bg-[#f5fafa]">
                   <Image
                     src="/images/products/kangen-banner.jpg"
                     alt="Kangen Water Leveluk K8 Enagic Ionizer Machines"
@@ -85,11 +86,11 @@ export default function KangenWaterPage() {
               },
             ].map((item) => (
               <div key={item.title} className="card-aqua p-6 bg-white">
-                <item.icon className="h-5 w-5 text-[#0284c7] mb-3" />
-                <h2 className="font-sans text-base font-bold text-[#0b2d48]">
+                <item.icon className="h-5 w-5 text-[#007c8c] mb-3" />
+                <h2 className="font-sans text-base font-bold text-[#16343b]">
                   {item.title}
                 </h2>
-                <p className="mt-1.5 text-xs sm:text-sm text-[#42647d] leading-relaxed">
+                <p className="mt-1.5 text-xs sm:text-sm text-[#4a636a] leading-relaxed">
                   {item.desc}
                 </p>
               </div>
@@ -109,10 +110,10 @@ export default function KangenWaterPage() {
           {/* Reference Diagrams */}
           <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="card-aqua p-6 space-y-4">
-              <h3 className="font-sans text-lg font-bold text-[#0b2d48]">
+              <h3 className="font-sans text-lg font-bold text-[#16343b]">
                 Cooking with Alkaline Water
               </h3>
-              <div className="rounded-xl overflow-hidden border border-[#d5ecf7] bg-[#f4fafe] p-2">
+              <div className="rounded-xl overflow-hidden border border-[#d9e8ea] bg-[#f7fbfb] p-2">
                 <Image
                   src="/images/products/kangen-ph-benefits.jpg"
                   alt="pH scale comparison from acidic to neutral to alkaline wellness"
@@ -121,23 +122,23 @@ export default function KangenWaterPage() {
                   className="w-full h-auto object-contain rounded-lg"
                 />
               </div>
-              <ul className="space-y-2 text-sm text-[#42647d]">
+              <ul className="space-y-2 text-sm text-[#4a636a]">
                 <li className="flex items-start gap-2">
-                  <Check className="h-4 w-4 text-[#0284c7] shrink-0 mt-0.5" />
+                  <Check className="h-4 w-4 text-[#007c8c] shrink-0 mt-0.5" />
                   <span>Ideal for washing vegetables, fruits, rice &amp; pulses</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <Check className="h-4 w-4 text-[#0284c7] shrink-0 mt-0.5" />
+                  <Check className="h-4 w-4 text-[#007c8c] shrink-0 mt-0.5" />
                   <span>Brings out natural aroma in tea, coffee &amp; home-cooked meals</span>
                 </li>
               </ul>
             </div>
 
             <div className="card-aqua p-6 space-y-4">
-              <h3 className="font-sans text-lg font-bold text-[#0b2d48]">
+              <h3 className="font-sans text-lg font-bold text-[#16343b]">
                 Leveluk SD501 Output Range
               </h3>
-              <div className="rounded-xl overflow-hidden border border-[#d5ecf7] bg-[#f4fafe] p-2">
+              <div className="rounded-xl overflow-hidden border border-[#d9e8ea] bg-[#f7fbfb] p-2">
                 <Image
                   src="/images/products/kangen-sd501-ph.jpg"
                   alt="Leveluk SD501 pH output range from 2.5 pH to 11.5 pH"
@@ -146,13 +147,13 @@ export default function KangenWaterPage() {
                   className="w-full h-auto object-contain rounded-lg"
                 />
               </div>
-              <ul className="space-y-2 text-sm text-[#42647d]">
+              <ul className="space-y-2 text-sm text-[#4a636a]">
                 <li className="flex items-start gap-2">
-                  <Check className="h-4 w-4 text-[#0284c7] shrink-0 mt-0.5" />
+                  <Check className="h-4 w-4 text-[#007c8c] shrink-0 mt-0.5" />
                   <span>Kangen Water / Clean Water / Beauty Water / Strong Acidic / Strong Kangen</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <Check className="h-4 w-4 text-[#0284c7] shrink-0 mt-0.5" />
+                  <Check className="h-4 w-4 text-[#007c8c] shrink-0 mt-0.5" />
                   <span>Complete demo, installation &amp; local support by Asian Aqua Park</span>
                 </li>
               </ul>

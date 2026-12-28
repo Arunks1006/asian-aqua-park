@@ -20,7 +20,7 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 nav-aqua-glass border-b border-[#cde5f2]/90">
+    <header className="sticky top-0 z-40 nav-aqua-glass border-b border-[#d9e8ea]/90">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between gap-6">
           {/* Logo */}
@@ -49,13 +49,13 @@ export function Navbar() {
                   href={item.href}
                   className={`relative py-1 text-sm font-medium transition-colors ${
                     active
-                      ? "text-[#0284c7] font-semibold"
-                      : "text-[#35566f] hover:text-[#0b2d48]"
+                      ? "text-[#007c8c] font-semibold"
+                      : "text-[#4a636a] hover:text-[#16343b]"
                   }`}
                 >
                   {item.label}
                   {active && (
-                    <span className="absolute inset-x-0 -bottom-[21px] h-[2px] rounded-full bg-linear-to-r from-[#06b6d4] to-[#0284c7]" />
+                    <span className="absolute inset-x-0 -bottom-[21px] h-[2px] rounded-full bg-[#007c8c]" />
                   )}
                 </Link>
               );
@@ -66,9 +66,9 @@ export function Navbar() {
           <div className="flex items-center gap-3">
             <a
               href={COMPANY.phoneHref}
-              className="hidden sm:inline-flex items-center gap-1.5 text-sm font-semibold text-[#0b2d48] hover:text-[#0284c7] transition-colors"
+              className="hidden sm:inline-flex items-center gap-1.5 text-sm font-semibold text-[#16343b] hover:text-[#007c8c] transition-colors"
             >
-              <Phone className="h-3.5 w-3.5 text-[#0891b2]" />
+              <Phone className="h-3.5 w-3.5 text-[#007c8c]" />
               <span>{COMPANY.phone}</span>
             </a>
             <Link
@@ -90,7 +90,7 @@ export function Navbar() {
               type="button"
               onClick={() => setOpen((v) => !v)}
               aria-label="Toggle navigation menu"
-              className="lg:hidden inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#c3dfee] bg-white text-[#0b2d48]"
+              className="lg:hidden inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#d9e8ea] bg-white text-[#16343b]"
             >
               {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
@@ -100,15 +100,15 @@ export function Navbar() {
 
       {/* Mobile Menu */}
       {open && (
-        <div className="lg:hidden border-t border-[#cde5f2] bg-[#f4fafe] px-4 py-4 shadow-lg">
+        <div className="lg:hidden border-t border-[#d9e8ea] bg-[#f7fbfb] px-4 py-4 shadow-lg">
           <nav className="flex flex-col space-y-1" aria-label="Mobile">
             <Link
               href="/"
               onClick={() => setOpen(false)}
               className={`rounded-lg px-3 py-2.5 text-sm font-medium ${
                 pathname === "/"
-                  ? "bg-[#e1f2fa] text-[#0284c7] font-semibold"
-                  : "text-[#35566f]"
+                  ? "bg-[#e6f3f3] text-[#007c8c] font-semibold"
+                  : "text-[#4a636a]"
               }`}
             >
               Home
@@ -122,8 +122,8 @@ export function Navbar() {
                   onClick={() => setOpen(false)}
                   className={`rounded-lg px-3 py-2.5 text-sm font-medium ${
                     active
-                      ? "bg-[#e1f2fa] text-[#0284c7] font-semibold"
-                      : "text-[#35566f]"
+                      ? "bg-[#e6f3f3] text-[#007c8c] font-semibold"
+                      : "text-[#4a636a]"
                   }`}
                 >
                   {item.label}
@@ -131,7 +131,7 @@ export function Navbar() {
               );
             })}
           </nav>
-          <div className="mt-4 pt-4 border-t border-[#d8ecf6]">
+          <div className="mt-4 pt-4 border-t border-[#d9e8ea]">
             <a
               href={COMPANY.phoneHref}
               className="btn-aqua flex w-full items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold text-white"

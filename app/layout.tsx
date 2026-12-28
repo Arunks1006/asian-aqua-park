@@ -52,7 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-scroll-behavior="smooth"
       className={`${plusJakarta.variable} ${inter.variable} antialiased`}
     >
-      <body className="min-h-screen flex flex-col bg-white text-[#0a192f] selection:bg-[#e0f2fe] selection:text-[#0a192f]">
+      <body className="min-h-screen flex flex-col bg-white text-[#16343b] selection:bg-[#d9f0f0] selection:text-[#16343b]">
         {children}
       </body>
     </html>

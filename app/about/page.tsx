@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Check, Star } from "lucide-react";
+import { WaterBackdrop } from "@/components/WaterBackdrop";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { PhonePill, SectionHeader } from "@/components/BrandElements";
@@ -53,17 +54,17 @@ export default function AboutPage() {
       <Navbar />
       <main className="flex-1">
         {/* Intro */}
-        <section className="hero-aqua-atmosphere border-b border-[#d5ecf7] py-16 sm:py-24">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <section className="hero-aqua relative border-b border-[#d9e8ea] py-16 sm:py-24">
+          <WaterBackdrop />
+          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl space-y-6">
-              <p className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0891b2]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#06b6d4]" />
+              <p className="inline-flex items-center gap-2 text-sm font-semibold text-[#007c8c]">
                 About Asian Aqua Park
               </p>
-              <h1 className="font-sans text-4xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.08] text-[#0b2d48]">
+              <h1 className="font-sans text-4xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.08] text-[#16343b]">
                 Pure Water. Healthy Life.
               </h1>
-              <div className="space-y-4 text-base sm:text-lg leading-relaxed text-[#42647d]">
+              <div className="space-y-4 text-base sm:text-lg leading-relaxed text-[#4a636a]">
                 <p>
                   Established in {FOUNDED}, Asian Aqua Park is a trusted name in the water purification and water treatment industry, providing comprehensive solutions for residential, commercial and industrial requirements.
                 </p>
@@ -86,13 +87,13 @@ export default function AboutPage() {
                   key={item.label}
                   className="card-aqua p-6 bg-white"
                 >
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0891b2]">
+                  <p className="text-sm font-semibold text-[#007c8c]">
                     {item.label}
                   </p>
-                  <p className="mt-2 font-sans text-2xl sm:text-3xl font-bold tracking-tight text-[#0b2d48]">
+                  <p className="mt-2 font-sans text-2xl sm:text-3xl font-bold tracking-tight text-[#16343b]">
                     {item.value}
                   </p>
-                  <p className="mt-1 text-xs text-[#52748d]">{item.sub}</p>
+                  <p className="mt-1 text-xs text-[#526b72]">{item.sub}</p>
                 </div>
               ))}
             </div>
@@ -100,14 +101,14 @@ export default function AboutPage() {
         </section>
 
         {/* Who We Are */}
-        <section className="py-20 bg-white border-b border-[#dceff8]">
+        <section className="py-20 bg-white border-b border-[#e3eeef]">
           <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
             <SectionHeader
               eyebrow="Who We Are"
               title="Reliable water treatment, tailored to you"
               className="lg:col-span-5"
             />
-            <div className="space-y-4 text-base leading-relaxed text-[#42647d] lg:col-span-7">
+            <div className="space-y-4 text-base leading-relaxed text-[#4a636a] lg:col-span-7">
               <p>
                 Our product portfolio includes Domestic RO Water Purifiers, Commercial RO Plants, Industrial RO Systems, Water Softeners, DM Plants, STP, ETP, Water Dispensers, Pumps, Filter Media, RO Membranes and Water Treatment Accessories.
               </p>
@@ -122,20 +123,20 @@ export default function AboutPage() {
         </section>
 
         {/* Vision & Mission */}
-        <section className="py-20 bg-[#f3fafe] border-b border-[#dceff8]">
+        <section className="py-20 bg-[#f5fafa] border-b border-[#e3eeef]">
           <div className="mx-auto grid max-w-7xl grid-cols-1 gap-5 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
-            <div className="ocean-marine-surface rounded-[1.25rem] p-8 text-white sm:p-10">
-              <h2 className="font-sans text-2xl sm:text-3xl font-bold tracking-tight">Our Vision</h2>
-              <p className="mt-4 text-base sm:text-lg leading-relaxed text-sky-100/90">
+            <div className="card-aqua p-8 sm:p-10">
+              <h2 className="font-sans text-2xl sm:text-3xl font-bold tracking-tight text-[#16343b]">Our Vision</h2>
+              <p className="mt-4 text-base sm:text-lg leading-relaxed text-[#4a636a]">
                 To become a trusted and preferred water purification solutions provider by delivering innovative technology, dependable products and excellent customer support.
               </p>
             </div>
             <div className="card-aqua p-8 sm:p-10">
-              <h2 className="font-sans text-2xl sm:text-3xl font-bold tracking-tight text-[#0b2d48]">Our Mission</h2>
+              <h2 className="font-sans text-2xl sm:text-3xl font-bold tracking-tight text-[#16343b]">Our Mission</h2>
               <ul className="mt-4 space-y-3">
                 {MISSION.map((item) => (
-                  <li key={item} className="flex gap-3 text-base leading-relaxed text-[#42647d]">
-                    <Check className="mt-1 h-4 w-4 shrink-0 text-[#0284c7]" />
+                  <li key={item} className="flex gap-3 text-base leading-relaxed text-[#4a636a]">
+                    <Check className="mt-1 h-4 w-4 shrink-0 text-[#007c8c]" />
                     {item}
                   </li>
                 ))}
@@ -145,13 +146,13 @@ export default function AboutPage() {
         </section>
 
         {/* Why Choose Us */}
-        <section className="py-20 bg-white border-b border-[#dceff8]">
+        <section className="py-20 bg-white border-b border-[#e3eeef]">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <SectionHeader eyebrow="Why Us" title="Why Choose Asian Aqua Park" className="mb-10" />
             <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {WHY_CHOOSE.map((item) => (
-                <li key={item} className="card-aqua flex gap-3 p-6 text-base font-semibold leading-relaxed text-[#0b2d48]">
-                  <Check className="mt-1 h-4 w-4 shrink-0 text-[#0284c7]" />
+                <li key={item} className="card-aqua flex gap-3 p-6 text-base font-semibold leading-relaxed text-[#16343b]">
+                  <Check className="mt-1 h-4 w-4 shrink-0 text-[#007c8c]" />
                   {item}
                 </li>
               ))}
@@ -160,26 +161,26 @@ export default function AboutPage() {
         </section>
 
         {/* Product & Service Range */}
-        <section className="py-20 bg-[#f3fafe] border-b border-[#dceff8]">
+        <section className="py-20 bg-[#f5fafa] border-b border-[#e3eeef]">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <SectionHeader eyebrow="What We Offer" title="Our Product & Service Range" className="mb-10" />
             <ul className="grid grid-cols-1 gap-x-10 md:grid-cols-2">
               {RANGE.map((item) => (
-                <li key={item.label} className="border-b border-[#cde5f2]">
-                  <Link href={item.href} className="block py-4 text-base font-semibold text-[#0b2d48] transition-colors hover:text-[#0284c7]">
+                <li key={item.label} className="border-b border-[#d9e8ea]">
+                  <Link href={item.href} className="block py-4 text-base font-semibold text-[#16343b] transition-colors hover:text-[#007c8c]">
                     {item.label}
                   </Link>
                 </li>
               ))}
             </ul>
-            <p className="mt-10 text-lg font-bold text-[#0b2d48]">
+            <p className="mt-10 text-lg font-bold text-[#16343b]">
               Asian Aqua Park – Your Trusted Partner for Complete Water Purification Solutions.
             </p>
           </div>
         </section>
 
         {/* Corporate Video & Facts */}
-        <section className="py-20 bg-white border-b border-[#dceff8]">
+        <section className="py-20 bg-white border-b border-[#e3eeef]">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
               <div className="lg:col-span-5 space-y-5">
@@ -188,7 +189,7 @@ export default function AboutPage() {
                   title="Corporate Overview"
                   description="Explore our full product range, installation expertise, and industrial capabilities."
                 />
-                <dl className="divide-y divide-[#dceff8] rounded-2xl border border-[#cde5f2] bg-[#f4fafe] px-5 text-sm">
+                <dl className="divide-y divide-[#e3eeef] rounded-2xl border border-[#d9e8ea] bg-[#f7fbfb] px-5 text-sm">
                   {[
                     ["Proprietor", COMPANY.proprietor],
                     ["GSTIN", COMPANY.gst],
@@ -196,14 +197,14 @@ export default function AboutPage() {
                     ["Direct Phone", COMPANY.phone],
                   ].map(([k, v]) => (
                     <div key={k} className="flex justify-between py-3">
-                      <dt className="text-[#52748d]">{k}</dt>
-                      <dd className="font-semibold text-[#0b2d48]">{v}</dd>
+                      <dt className="text-[#526b72]">{k}</dt>
+                      <dd className="font-semibold text-[#16343b]">{v}</dd>
                     </div>
                   ))}
                 </dl>
               </div>
               <div className="lg:col-span-7">
-                <div className="rounded-2xl border border-[#cde5f2] overflow-hidden bg-[#0b2d48] shadow-md">
+                <div className="rounded-2xl border border-[#d9e8ea] overflow-hidden bg-[#f5fafa]">
                   <div className="relative aspect-video">
                     <iframe
                       src={`https://www.youtube.com/embed/${COMPANY.corporateVideoId}`}
@@ -220,7 +221,7 @@ export default function AboutPage() {
         </section>
 
         {/* Brands & Reviews */}
-        <section className="py-20 bg-[#f3fafe]">
+        <section className="py-20 bg-[#f5fafa]">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-16">
             <div className="text-center space-y-6">
               <SectionHeader
@@ -232,7 +233,7 @@ export default function AboutPage() {
                 {AUTHORIZED_BRANDS.map((brand) => (
                   <span
                     key={brand}
-                    className="rounded-full border border-[#cde5f2] bg-white px-4 py-1.5 text-xs font-semibold text-[#0b2d48]"
+                    className="rounded-full border border-[#d9e8ea] bg-white px-4 py-1.5 text-xs font-semibold text-[#16343b]"
                   >
                     {brand}
                   </span>
@@ -259,13 +260,13 @@ export default function AboutPage() {
                           <Star key={idx} className="h-3.5 w-3.5 fill-current" />
                         ))}
                       </div>
-                      <p className="text-sm leading-relaxed text-[#42647d]">
+                      <p className="text-sm leading-relaxed text-[#4a636a]">
                         &ldquo;{r.note}&rdquo;
                       </p>
                     </div>
-                    <div className="mt-5 pt-4 border-t border-[#e6f3f9]">
-                      <p className="text-sm font-bold text-[#0b2d48]">{r.name}</p>
-                      <p className="text-xs text-[#52748d]">
+                    <div className="mt-5 pt-4 border-t border-[#e8f1f2]">
+                      <p className="text-sm font-bold text-[#16343b]">{r.name}</p>
+                      <p className="text-xs text-[#526b72]">
                         {r.location} · {r.product}
                       </p>
                     </div>

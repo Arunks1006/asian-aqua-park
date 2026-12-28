@@ -228,15 +228,29 @@ export const AUTHORIZED_BRANDS = [
 ];
 
 export const DISTRIBUTOR_BRANDS = [
-  { name: "Chrome RO System", image: "/images/brands/chrome.jpg" },
-  { name: "Kent Health Care Products", image: "/images/brands/kent.jpg" },
-  { name: "Prolife Drinking Water System", image: "/images/brands/prolife.jpg" },
-  { name: "C.R.I. Pumps", image: "/images/brands/cri-pumps.jpg" },
-  { name: "Biovia", image: "/images/brands/biovia.jpg" },
-  { name: "Zebrox Water Purifier", image: "/images/brands/zebrox.jpg" },
-  { name: "Otayo Advanced Membrane Technology", image: "/images/brands/otayo.jpg" },
-  { name: "HJC RO Membrane", image: "/images/brands/hjc.jpg" },
-  { name: "Flonix Technology", image: "/images/brands/flonix.jpg" },
+  { name: "Chrome RO System", image: "/images/brands/chrome.jpg", width: 600, height: 400 },
+  { name: "Kent Health Care Products", image: "/images/brands/kent.jpg", width: 600, height: 400 },
+  { name: "Prolife Drinking Water System", image: "/images/brands/prolife.jpg", width: 600, height: 400 },
+  { name: "C.R.I. Pumps", image: "/images/brands/cri-pumps.jpg", width: 600, height: 400 },
+  { name: "Biovia", image: "/images/brands/biovia.jpg", width: 600, height: 400 },
+  { name: "Zebrox Water Purifier", image: "/images/brands/zebrox.jpg", width: 600, height: 400 },
+  { name: "Otayo Advanced Membrane Technology", image: "/images/brands/otayo.jpg", width: 600, height: 400 },
+  { name: "HJC RO Membrane", image: "/images/brands/hjc.jpg", width: 600, height: 400 },
+  { name: "Flonix Technology", image: "/images/brands/flonix.jpg", width: 600, height: 400 },
+];
+
+export const CLIENTS = [
+  { name: "Ramraj Cotton", capacity: "1000 LPH", image: "/images/clients/ramraj.webp", width: 1000, height: 179 },
+  { name: "Sri Kumaran Hospital", capacity: "1000 LPH", image: "/images/clients/sri-kumaran-hospital.webp", width: 687, height: 700 },
+  { name: "Oriyon Natural Flavours Pvt Ltd", capacity: "6000 LPH", image: "/images/clients/oriyon.webp", width: 1000, height: 208 },
+  { name: "CNS Hospitals", capacity: "500 LPH", image: "/images/clients/cns-hospitals.webp", width: 1000, height: 427 },
+  { name: "Andaman and Nicobar Command", capacity: "4000 LPH", image: "/images/clients/andaman-nicobar-command.webp", width: 700, height: 700 },
+  { name: "Adil Textiles Pvt. Ltd", capacity: "2000 & 3000 LPH", image: "/images/clients/adil-textiles.webp", width: 841, height: 700 },
+  { name: "Umapathy Farms", capacity: "100 & 150 LPH", image: "/images/clients/umapathy-farms.webp", width: 820, height: 504 },
+  { name: "Selvi Furniture", capacity: "250 LPH", image: "/images/clients/selvi-furniture.webp", width: 1000, height: 409 },
+  { name: "Hero Fashion", capacity: "2000 LPH", image: "/images/clients/hero-fashion.webp", width: 800, height: 328 },
+  { name: "RP Modern Rice Mill", capacity: "1000 & 6000 LPH", image: "/images/clients/rp-modern-rice-mill.webp", width: 676, height: 648 },
+  { name: "Christy Apparels Pvt Ltd", capacity: "500 & 1000 LPH", image: "/images/clients/christy-apparels.webp", width: 1000, height: 111 },
 ];
 
 export const CUSTOMER_REVIEWS = [

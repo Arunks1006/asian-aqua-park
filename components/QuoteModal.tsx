@@ -33,7 +33,7 @@ export function QuoteModal({ open, productName = "", onClose }: QuoteModalProps)
 
   return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#082e46]/60 backdrop-blur-sm p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#032a34]/60 backdrop-blur-sm p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="quote-modal-title"
@@ -87,14 +87,14 @@ function QuoteModalBody({
 
   return (
     <div
-      className="w-full max-w-lg rounded-2xl border border-[#cde5f2] bg-white p-6 sm:p-8 relative max-h-[92vh] overflow-y-auto shadow-2xl"
+      className="w-full max-w-lg rounded-2xl border border-[#d9e8ea] bg-white p-6 sm:p-8 relative max-h-[92vh] overflow-y-auto shadow-2xl"
       onClick={(e) => e.stopPropagation()}
     >
       <button
         type="button"
         onClick={onClose}
         aria-label="Close quote modal"
-        className="absolute right-4 top-4 rounded-full p-2 text-[#5d7d96] hover:bg-[#edf7fc] hover:text-[#0b2d48] transition-colors"
+        className="absolute right-4 top-4 rounded-full p-2 text-[#446a73] hover:bg-[#f5fafa] hover:text-[#16343b] transition-colors"
       >
         <X className="h-4 w-4" />
       </button>
@@ -104,16 +104,16 @@ function QuoteModalBody({
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
             <CheckCircle2 className="h-6 w-6" />
           </div>
-          <h3 className="text-xl font-bold text-[#0b2d48]">
+          <h3 className="text-xl font-bold text-[#16343b]">
             Ready on WhatsApp
           </h3>
-          <p className="text-sm text-[#42647d] max-w-sm mx-auto">
+          <p className="text-sm text-[#4a636a] max-w-sm mx-auto">
             Your inquiry for{" "}
-            <strong className="text-[#0b2d48]">{requirement}</strong> has been
+            <strong className="text-[#16343b]">{requirement}</strong> has been
             prepared. You can also reach us directly at{" "}
             <a
               href={COMPANY.phoneHref}
-              className="font-semibold text-[#0284c7] underline"
+              className="font-semibold text-[#007c8c] underline"
             >
               {COMPANY.phone}
             </a>
@@ -129,22 +129,22 @@ function QuoteModalBody({
         </div>
       ) : (
         <>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0891b2]">
+          <p className="text-sm font-semibold text-[#007c8c]">
             Direct Consultation
           </p>
           <h3
             id="quote-modal-title"
-            className="mt-1.5 text-2xl font-bold tracking-tight text-[#0b2d48]"
+            className="mt-1.5 text-2xl font-bold tracking-tight text-[#16343b]"
           >
             Request a Quote
           </h3>
-          <p className="mt-1 text-sm text-[#42647d]">
+          <p className="mt-1 text-sm text-[#4a636a]">
             Share your requirement and our Tirupur &amp; Coimbatore engineers will reply promptly.
           </p>
 
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">
             <div>
-              <label className="block text-xs font-semibold text-[#0b2d48] mb-1.5">
+              <label className="block text-xs font-semibold text-[#16343b] mb-1.5">
                 Product or Service
               </label>
               <input
@@ -152,13 +152,13 @@ function QuoteModalBody({
                 required
                 value={requirement}
                 onChange={(e) => setRequirement(e.target.value)}
-                className="w-full rounded-xl border border-[#cde5f2] bg-[#f5fbfe] px-3.5 py-2.5 text-sm text-[#0b2d48] focus:border-[#0284c7] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#38bdf8]/25"
+                className="w-full rounded-xl border border-[#d9e8ea] bg-[#f7fbfb] px-3.5 py-2.5 text-sm text-[#16343b] focus:border-[#007c8c] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#007c8c]/25"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div>
-                <label className="block text-xs font-semibold text-[#0b2d48] mb-1.5">
+                <label className="block text-xs font-semibold text-[#16343b] mb-1.5">
                   Your Name
                 </label>
                 <input
@@ -167,11 +167,11 @@ function QuoteModalBody({
                   placeholder="Karthik"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full rounded-xl border border-[#cde5f2] bg-[#f5fbfe] px-3.5 py-2.5 text-sm text-[#0b2d48] focus:border-[#0284c7] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#38bdf8]/25"
+                  className="w-full rounded-xl border border-[#d9e8ea] bg-[#f7fbfb] px-3.5 py-2.5 text-sm text-[#16343b] focus:border-[#007c8c] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#007c8c]/25"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-[#0b2d48] mb-1.5">
+                <label className="block text-xs font-semibold text-[#16343b] mb-1.5">
                   Phone Number
                 </label>
                 <input
@@ -180,13 +180,13 @@ function QuoteModalBody({
                   placeholder="10-digit mobile"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="w-full rounded-xl border border-[#cde5f2] bg-[#f5fbfe] px-3.5 py-2.5 text-sm text-[#0b2d48] focus:border-[#0284c7] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#38bdf8]/25"
+                  className="w-full rounded-xl border border-[#d9e8ea] bg-[#f7fbfb] px-3.5 py-2.5 text-sm text-[#16343b] focus:border-[#007c8c] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#007c8c]/25"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#0b2d48] mb-1.5">
+              <label className="block text-xs font-semibold text-[#16343b] mb-1.5">
                 City / Location
               </label>
               <input
@@ -194,12 +194,12 @@ function QuoteModalBody({
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
                 placeholder="Tirupur, Coimbatore, Erode..."
-                className="w-full rounded-xl border border-[#cde5f2] bg-[#f5fbfe] px-3.5 py-2.5 text-sm text-[#0b2d48] focus:border-[#0284c7] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#38bdf8]/25"
+                className="w-full rounded-xl border border-[#d9e8ea] bg-[#f7fbfb] px-3.5 py-2.5 text-sm text-[#16343b] focus:border-[#007c8c] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#007c8c]/25"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#0b2d48] mb-1.5">
+              <label className="block text-xs font-semibold text-[#16343b] mb-1.5">
                 Notes (Optional)
               </label>
               <textarea
@@ -207,7 +207,7 @@ function QuoteModalBody({
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Borewell TDS level, LPH capacity, home or commercial..."
-                className="w-full rounded-xl border border-[#cde5f2] bg-[#f5fbfe] px-3.5 py-2 text-sm text-[#0b2d48] focus:border-[#0284c7] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#38bdf8]/25"
+                className="w-full rounded-xl border border-[#d9e8ea] bg-[#f7fbfb] px-3.5 py-2 text-sm text-[#16343b] focus:border-[#007c8c] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#007c8c]/25"
               />
             </div>
 
@@ -221,9 +221,9 @@ function QuoteModalBody({
               </button>
               <a
                 href={COMPANY.phoneHref}
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-[#b5d9ec] hover:border-[#0284c7] bg-white px-5 py-2.5 text-sm font-semibold text-[#0b2d48] transition-colors"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-[#bfdcdf] hover:border-[#007c8c] bg-white px-5 py-2.5 text-sm font-semibold text-[#16343b] transition-colors"
               >
-                <Phone className="h-4 w-4 text-[#0284c7]" />
+                <Phone className="h-4 w-4 text-[#007c8c]" />
                 {COMPANY.phone}
               </a>
             </div>
