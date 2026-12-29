@@ -4,6 +4,7 @@ import { WaterBackdrop } from "@/components/WaterBackdrop";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { SectionHeader } from "@/components/BrandElements";
+import { CatalogSkeleton } from "@/components/Skeletons";
 import { ProductCatalogClient } from "@/components/ProductCatalogClient";
 import { CATEGORIES, type ProductCategoryId } from "@/lib/data";
 
@@ -40,19 +41,14 @@ export default function ProductsPage({
         <WaterBackdrop />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
+            as="h1"
             eyebrow="Product Catalog"
             title="Purifiers, Plants &amp; Spares"
             description="Filter by division or search any model, LPH capacity, softener, heat pump, or spare component."
             className="mb-10"
           />
 
-          <Suspense
-            fallback={
-              <div className="card-aqua p-12 text-center text-sm font-medium text-[#4a636a]">
-                Loading catalog...
-              </div>
-            }
-          >
+          <Suspense fallback={<CatalogSkeleton />}>
             <CatalogContent searchParams={searchParams} />
           </Suspense>
         </div>

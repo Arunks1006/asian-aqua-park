@@ -42,7 +42,8 @@ export function ProductCatalogClient({
           <div className="relative flex-1 max-w-xl">
             <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#4a707a]" />
             <input
-              type="text"
+              type="search"
+              aria-label="Search products"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search Kent Pearl, 1000 LPH RO, Softener, Heat Pump, Kangen..."
@@ -81,7 +82,7 @@ export function ProductCatalogClient({
                 }`}
               >
                 {cat.label}{" "}
-                <span className={active ? "text-white/75" : "text-[#4a707a]"}>
+                <span className={active ? "text-white" : "text-[#4a707a]"}>
                   {cat.id === "all"
                     ? PRODUCTS.length
                     : PRODUCTS.filter((p) => p.category === cat.id).length}
@@ -114,10 +115,11 @@ export function ProductCatalogClient({
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filtered.map((product) => (
+          {filtered.map((product, index) => (
             <ProductCard
               key={product.id}
               product={product}
+              eager={index < 3}
               onQuote={(name) => setQuoteProduct(name)}
             />
           ))}

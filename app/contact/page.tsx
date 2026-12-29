@@ -20,6 +20,7 @@ export default function ContactPage() {
         <WaterBackdrop />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
           <SectionHeader
+            as="h1"
             eyebrow="Get in Touch"
             title="Contact Asian Aqua Park"
             description="Visit our Tirupur Head Office or Coimbatore Gandhipuram Branch, call directly, or send an instant WhatsApp inquiry."

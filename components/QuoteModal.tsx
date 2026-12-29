@@ -144,10 +144,11 @@ function QuoteModalBody({
 
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">
             <div>
-              <label className="block text-xs font-semibold text-[#16343b] mb-1.5">
+              <label htmlFor="quote-requirement" className="block text-xs font-semibold text-[#16343b] mb-1.5">
                 Product or Service
               </label>
               <input
+                id="quote-requirement"
                 type="text"
                 required
                 value={requirement}
@@ -158,10 +159,12 @@ function QuoteModalBody({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div>
-                <label className="block text-xs font-semibold text-[#16343b] mb-1.5">
+                <label htmlFor="quote-name" className="block text-xs font-semibold text-[#16343b] mb-1.5">
                   Your Name
                 </label>
                 <input
+                  id="quote-name"
+                  autoComplete="name"
                   type="text"
                   required
                   placeholder="Karthik"
@@ -171,10 +174,12 @@ function QuoteModalBody({
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-[#16343b] mb-1.5">
+                <label htmlFor="quote-phone" className="block text-xs font-semibold text-[#16343b] mb-1.5">
                   Phone Number
                 </label>
                 <input
+                  id="quote-phone"
+                  autoComplete="tel"
                   type="tel"
                   required
                   placeholder="10-digit mobile"
@@ -186,10 +191,11 @@ function QuoteModalBody({
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#16343b] mb-1.5">
+              <label htmlFor="quote-city" className="block text-xs font-semibold text-[#16343b] mb-1.5">
                 City / Location
               </label>
               <input
+                id="quote-city"
                 type="text"
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
@@ -199,10 +205,11 @@ function QuoteModalBody({
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#16343b] mb-1.5">
+              <label htmlFor="quote-notes" className="block text-xs font-semibold text-[#16343b] mb-1.5">
                 Notes (Optional)
               </label>
               <textarea
+                id="quote-notes"
                 rows={2}
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}

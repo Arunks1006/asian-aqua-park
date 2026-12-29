@@ -103,10 +103,12 @@ export function ContactFormClient() {
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-[#16343b] mb-1.5">
+                <label htmlFor="contact-name" className="block text-xs font-semibold text-[#16343b] mb-1.5">
                   Full Name *
                 </label>
                 <input
+                  id="contact-name"
+                  autoComplete="name"
                   type="text"
                   required
                   value={name}
@@ -116,10 +118,12 @@ export function ContactFormClient() {
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-[#16343b] mb-1.5">
+                <label htmlFor="contact-phone" className="block text-xs font-semibold text-[#16343b] mb-1.5">
                   Mobile Number *
                 </label>
                 <input
+                  id="contact-phone"
+                  autoComplete="tel"
                   type="tel"
                   required
                   value={phone}
@@ -168,10 +172,11 @@ export function ContactFormClient() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#16343b] mb-1.5">
+              <label htmlFor="contact-message" className="block text-xs font-semibold text-[#16343b] mb-1.5">
                 Requirement Details
               </label>
               <textarea
+                id="contact-message"
                 rows={3}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}

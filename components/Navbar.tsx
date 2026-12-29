@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
+import { SiteImage } from "@/components/SiteImage";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Menu, X, Phone } from "lucide-react";
@@ -29,12 +29,13 @@ export function Navbar() {
             className="flex items-center shrink-0 focus:outline-none"
             aria-label="Asian Aqua Park Home"
           >
-            <Image
-              src="/images/logo-asian-aqua-park.png"
+            <SiteImage
+              src="/images/home/logo-asian-aqua-park.png"
               alt="Asian Aqua Park Since 2003"
               width={185}
               height={58}
-              priority
+              loading="eager"
+              sizes="130px"
               className="h-9 sm:h-10 w-auto object-contain"
             />
           </Link>

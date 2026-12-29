@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { createDroplets } from "@/components/canvasui/Droplets";
+import type { DropletsInstance } from "@/components/canvasui/Droplets";
 
 /** Redraws `.hero-aqua` and `.water-backdrop` from globals.css; keep the two in step. */
 function paintWater(
@@ -63,36 +63,59 @@ export function HeroDroplets() {
     const photo = hero?.querySelector<HTMLImageElement>("img.water-splash");
     if (!output || !hero || !photo) return;
 
-    const droplets = createDroplets(
-      {
-        source: document.createElement("canvas"),
-        content: hero,
-        output,
-        paintBackdrop: (context, width, height) => {
-          if (photo.naturalWidth) {
-            paintWater(context, width, height, photo, width / Math.max(output.clientWidth, 1));
-          }
-        },
-      },
-      {
-        intensity: 0.5,
-        scale: 0.4,
-        refraction: 0.6,
-        staticDrops: 0.2,
-        interactionRadius: 0.3,
-        interactionStrength: 0.6,
-        interactionDistortion: 3,
-        tint: [0.42, 0.62, 0.66],
-        tintStrength: 0.75,
-      }
-    );
-    if (!droplets) return;
+    let droplets: DropletsInstance | null = null;
+    let cancelled = false;
+    let idle = 0;
+    let timer = 0;
 
-    const repaint = () => droplets.resize();
+    const start = async () => {
+      const { createDroplets } = await import("@/components/canvasui/Droplets");
+      if (cancelled) return;
+      droplets = createDroplets(
+        {
+          source: document.createElement("canvas"),
+          content: hero,
+          output,
+          paintBackdrop: (context, width, height) => {
+            if (photo.naturalWidth) {
+              paintWater(context, width, height, photo, width / Math.max(output.clientWidth, 1));
+            }
+          },
+          // Phones and tablets: half the frames, which also saves battery
+          maxFps: window.matchMedia("(pointer: coarse)").matches ? 30 : 60,
+          maxPixelRatio: 1.5,
+        },
+        {
+          intensity: 0.5,
+          scale: 0.4,
+          refraction: 0.6,
+          staticDrops: 0.2,
+          interactionRadius: 0.3,
+          interactionStrength: 0.6,
+          interactionDistortion: 3,
+          tint: [0.42, 0.62, 0.66],
+          tintStrength: 0.75,
+        }
+      );
+    };
+
+    // The rain is decoration: wait until the page has loaded and the browser is free
+    const queue = () => {
+      if ("requestIdleCallback" in window) idle = window.requestIdleCallback(start, { timeout: 4000 });
+      else timer = setTimeout(start, 600) as unknown as number;
+    };
+    if (document.readyState === "complete") queue();
+    else window.addEventListener("load", queue, { once: true });
+
+    const repaint = () => droplets?.resize();
     photo.addEventListener("load", repaint);
     return () => {
+      cancelled = true;
+      window.removeEventListener("load", queue);
+      if (idle) window.cancelIdleCallback(idle);
+      clearTimeout(timer);
       photo.removeEventListener("load", repaint);
-      droplets.destroy();
+      droplets?.destroy();
     };
   }, []);
 

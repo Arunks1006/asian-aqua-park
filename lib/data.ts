@@ -7,7 +7,8 @@ export interface ProductItem {
   price?: string;
   image: string;
   /** "cover" for full-scene photos; product cut-outs default to "contain" */
-  imageFit?: "cover" | "contain";
+  /** Ready-framed 4:3 picture for cards; without one the photo itself fills the card */
+  cardImage?: string;
   description: string;
   features: string[];
   badge?: string;

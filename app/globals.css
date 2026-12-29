@@ -252,3 +252,34 @@ body {
   outline: 3px solid #12b5bd;
   outline-offset: 3px;
 }
+
+/* Loading placeholder: a light band sweeps across pale aqua. Photos, videos and maps
+   carry it themselves and drop it once loaded; without scripts it never shows. */
+@media (scripting: enabled) {
+  .skeleton {
+    background: #dfeff1 linear-gradient(100deg, transparent 35%, #ffffff 50%, transparent 65%) 150% 0 / 200% 100% no-repeat;
+  }
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .skeleton {
+    animation: skeleton-sweep 1.5s ease-in-out infinite;
+  }
+}
+
+@keyframes skeleton-sweep {
+  to {
+    background-position: -50% 0;
+  }
+}
+
+/* Product cards far off screen are not laid out or painted until scrolled near */
+.card-offscreen {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 38rem;
+}
+
+/* The search box has its own clear button */
+input[type="search"]::-webkit-search-cancel-button {
+  appearance: none;
+}

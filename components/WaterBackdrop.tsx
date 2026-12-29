@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { SiteImage } from "@/components/SiteImage";
 
 /**
  * Pale water splash behind a page intro. The parent needs `relative`, and so does
@@ -13,12 +13,15 @@ export function WaterBackdrop({ variant = "band" }: { variant?: "hero" | "band" 
         variant === "hero" ? "h-full" : "h-72 sm:h-96"
       }`}
     >
-      <Image
-        src="/images/water-splash-banner.jpg"
+      <SiteImage
+        src="/images/home/water-splash-banner.jpg"
         alt=""
         fill
+        // HeroDroplets copies this photo onto a canvas, which needs cross-origin access
+        crossOrigin="anonymous"
         preload={variant === "hero"}
         sizes="100vw"
+        quality={60}
         className={`water-splash water-splash-${variant} object-cover object-top`}
       />
     </div>

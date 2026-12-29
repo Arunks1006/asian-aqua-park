@@ -4,8 +4,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Check, ChevronRight } from "lucide-react";
 import { WaterBackdrop } from "@/components/WaterBackdrop";
+import { JsonLd } from "@/components/JsonLd";
+import { shareImageUrl } from "@/lib/cloudinary";
+import { SITE_URL } from "@/lib/site";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { ProductSkeleton } from "@/components/Skeletons";
+import { SkeletonFrame } from "@/components/SkeletonFrame";
 import { PhonePill, SectionHeader } from "@/components/BrandElements";
 import { FeaturedProductsGrid, QuickQuoteButton } from "@/components/HomeClientSections";
 import { ProductGallery } from "@/components/ProductGallery";
@@ -25,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: product.name,
     description: product.description,
-    openGraph: { title: product.name, description: product.description, images: [product.image] },
+    openGraph: { title: product.name, description: product.description, images: [shareImageUrl(product.image)] },
   };
 }
 
@@ -43,29 +48,6 @@ export default function ProductPage({ params }: Props) {
   );
 }
 
-/** Matches the top section's layout so nothing jumps when the product loads. */
-function ProductSkeleton() {
-  return (
-    <div
-      role="status"
-      aria-label="Loading product"
-      className="hero-aqua min-h-screen border-b border-[#d9e8ea] pt-8"
-    >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-8 h-5 w-56 rounded bg-[#e3eeef]" />
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-14">
-          <div className="aspect-square rounded-3xl border border-[#d9e8ea] bg-white sm:aspect-4/3 lg:aspect-square" />
-          <div className="space-y-4">
-            <div className="h-10 w-3/4 rounded bg-[#e3eeef]" />
-            <div className="h-5 w-full rounded bg-[#e3eeef]" />
-            <div className="h-9 w-40 rounded bg-[#e3eeef]" />
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 async function ProductContent({ params }: Props) {
   const { id } = await params;
   const product = PRODUCTS.find((p) => p.id === id);
@@ -79,6 +61,17 @@ async function ProductContent({ params }: Props) {
 
   return (
     <>
+      {SITE_URL && (
+        <JsonLd
+          data={{
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { name: "Products", item: `${SITE_URL}/products` },
+              { name: product.name, item: `${SITE_URL}/products/${product.id}` },
+            ].map((entry, index) => ({ "@type": "ListItem", position: index + 1, ...entry })),
+          }}
+        />
+      )}
       <section className="hero-aqua relative border-b border-[#d9e8ea] pb-16 pt-8 sm:pb-20">
         <WaterBackdrop variant="faint" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -219,7 +212,7 @@ async function ProductContent({ params }: Props) {
             {details.youtubeId && (
               <div>
                 <h2 className="font-sans text-lg font-bold text-[#16343b]">Product video</h2>
-                <iframe
+                <SkeletonFrame
                   src={`https://www.youtube-nocookie.com/embed/${details.youtubeId}`}
                   title={`${product.name} video`}
                   loading="lazy"

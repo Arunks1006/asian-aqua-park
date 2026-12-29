@@ -1,0 +1,8 @@
+{
+  // Next.js constantly rewrites files in .next. Extensions that open them at the same
+  // moment make Windows refuse the write ("EPERM" / "Access is denied").
+  "files.watcherExclude": {
+    "**/.next/**": true
+  },
+  "autoimport.filesToScan": "{app,components,lib}/**/*.{ts,tsx}"
+}

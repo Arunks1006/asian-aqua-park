@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import { SiteImage } from "@/components/SiteImage";
 import { ArrowUpRight, Phone, MessageCircle } from "lucide-react";
 import { WaterBackdrop } from "./WaterBackdrop";
 import { COMPANY } from "@/lib/data";
@@ -13,11 +13,12 @@ export function Footer() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-12 border-b border-[#aedce0]">
           <div className="lg:col-span-4 space-y-4">
             <div className="inline-flex">
-              <Image
-                src="/images/logo-asian-aqua-park.png"
+              <SiteImage
+                src="/images/home/logo-asian-aqua-park.png"
                 alt="Asian Aqua Park"
                 width={150}
                 height={46}
+                sizes="104px"
                 className="h-8 w-auto object-contain"
               />
             </div>
@@ -94,9 +95,9 @@ export function Footer() {
         {/* Navigation Strip */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-8 py-10 text-sm">
           <div>
-            <h4 className="text-xs font-semibold text-[#16343b] mb-3">
+            <h2 className="text-xs font-semibold text-[#16343b] mb-3">
               Company
-            </h4>
+            </h2>
             <ul className="space-y-2 text-[#3d565d]">
               <li><Link href="/" className="hover:text-[#007c8c] transition-colors">Home</Link></li>
               <li><Link href="/about" className="hover:text-[#007c8c] transition-colors">About Us</Link></li>
@@ -104,9 +105,9 @@ export function Footer() {
             </ul>
           </div>
           <div>
-            <h4 className="text-xs font-semibold text-[#16343b] mb-3">
+            <h2 className="text-xs font-semibold text-[#16343b] mb-3">
               Consumer &amp; Commercial
-            </h4>
+            </h2>
             <ul className="space-y-2 text-[#3d565d]">
               <li><Link href="/products?cat=domestic" className="hover:text-[#007c8c] transition-colors">Domestic RO</Link></li>
               <li><Link href="/products?cat=kent" className="hover:text-[#007c8c] transition-colors">Kent Models</Link></li>
@@ -115,9 +116,9 @@ export function Footer() {
             </ul>
           </div>
           <div>
-            <h4 className="text-xs font-semibold text-[#16343b] mb-3">
+            <h2 className="text-xs font-semibold text-[#16343b] mb-3">
               Industrial &amp; Wellness
-            </h4>
+            </h2>
             <ul className="space-y-2 text-[#3d565d]">
               <li><Link href="/industrial-solutions#industrial-ro" className="hover:text-[#007c8c] transition-colors">Industrial RO (100–20K LPH)</Link></li>
               <li><Link href="/industrial-solutions#etp-stp" className="hover:text-[#007c8c] transition-colors">ETP &amp; STP Plants</Link></li>
@@ -126,9 +127,9 @@ export function Footer() {
             </ul>
           </div>
           <div>
-            <h4 className="text-xs font-semibold text-[#16343b] mb-3">
+            <h2 className="text-xs font-semibold text-[#16343b] mb-3">
               Credentials
-            </h4>
+            </h2>
             <ul className="space-y-2 text-[#3d565d] text-xs">
               <li>Established: {COMPANY.since}</li>
               <li>GSTIN: {COMPANY.gst}</li>

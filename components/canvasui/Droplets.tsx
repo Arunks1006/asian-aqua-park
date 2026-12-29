@@ -240,6 +240,10 @@ export interface DropletsElements {
    * browser. Only the drops are drawn, leaving the page itself untouched.
    */
   paintBackdrop?: (context: CanvasRenderingContext2D, width: number, height: number) => void;
+  /** Local addition: draw at most this many frames a second. */
+  maxFps?: number;
+  /** Local addition: upper limit on canvas pixels per CSS pixel. */
+  maxPixelRatio?: number;
 }
 
 export interface DropletsInstance {
@@ -545,7 +549,7 @@ export function createDroplets(
   options: DropletsOptions = {},
 ): DropletsInstance | null {
   const config = { ...DEFAULTS, ...resolveOptions(DEFAULTS, options) };
-  const { source, content, output, paintBackdrop } = elements;
+  const { source, content, output, paintBackdrop, maxFps, maxPixelRatio = 2 } = elements;
 
   const gl = output.getContext("webgl2", {
     alpha: true,
@@ -553,6 +557,8 @@ export function createDroplets(
     stencil: false,
     antialias: false,
     premultipliedAlpha: true,
+    // Local addition: no effect on machines that would have to draw it without a graphics chip
+    failIfMajorPerformanceCaveat: true,
   });
   if (!gl || gl.isContextLost()) return null;
 
@@ -650,7 +656,7 @@ export function createDroplets(
   let contentMaxX = 1;
 
   function syncCanvasSize() {
-    const dpr = getCanvasPixelRatio(output, gl!);
+    const dpr = Math.min(getCanvasPixelRatio(output, gl!), maxPixelRatio);
     const width = Math.max(1, Math.round(output.clientWidth * dpr));
     const height = Math.max(1, Math.round(output.clientHeight * dpr));
     if (output.width !== width || output.height !== height) {
@@ -856,7 +862,12 @@ export function createDroplets(
       running = false;
       return;
     }
-    const delta = Math.min((now - lastTime) / 1000, 1 / 30);
+    // The 4ms allowance keeps a 60Hz screen on an even every-second-frame rhythm at 30
+    if (maxFps && now - lastTime < 1000 / maxFps - 4) {
+      raf = requestAnimationFrame(frame);
+      return;
+    }
+    const delta = Math.min((now - lastTime) / 1000, 1 / 20);
     lastTime = now;
     elapsed += delta * config.speed;
     updateTrail(delta);

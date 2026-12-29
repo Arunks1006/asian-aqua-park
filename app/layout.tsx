@@ -1,5 +1,9 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Inter } from "next/font/google";
+import { NavigationSkeleton } from "@/components/NavigationSkeleton";
+import { CLOUDINARY_ORIGIN, shareImageUrl } from "@/lib/cloudinary";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -17,6 +21,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  // "./" means each page names its own address, without filters such as ?cat=kent
+  ...(SITE_URL && { metadataBase: new URL(SITE_URL), alternates: { canonical: "./" } }),
   title: {
     default: "Asian Aqua Park | Water Purification & Industrial RO Systems",
     template: "%s | Asian Aqua Park",
@@ -42,6 +48,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     siteName: "Asian Aqua Park",
+    images: [{ url: shareImageUrl("/images/home/hero-domestic-ro.jpg"), width: 1152, height: 864, alt: "Asian Aqua Park water purifier" }],
   },
 };
 
@@ -53,7 +60,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${plusJakarta.variable} ${inter.variable} antialiased`}
     >
       <body className="min-h-screen flex flex-col bg-white text-[#16343b] selection:bg-[#d9f0f0] selection:text-[#16343b]">
+        <link rel="preconnect" href={CLOUDINARY_ORIGIN} />
         {children}
+        <Suspense fallback={null}>
+          <NavigationSkeleton />
+        </Suspense>
       </body>
     </html>
   );

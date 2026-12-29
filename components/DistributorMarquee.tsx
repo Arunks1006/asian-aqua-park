@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { SkeletonImage } from "@/components/SkeletonImage";
 import { SectionHeader } from "./BrandElements";
 import { Marquee } from "@/components/ui/marquee";
 import { DISTRIBUTOR_BRANDS } from "@/lib/data";
@@ -25,7 +25,7 @@ export function DistributorMarquee() {
         className="mt-8 [--duration:20s] [--gap:1.25rem] [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)] motion-reduce:overflow-x-auto"
       >
         {DISTRIBUTOR_BRANDS.map((brand) => (
-          <Image
+          <SkeletonImage
             key={brand.name}
             src={brand.image}
             alt={brand.name}
@@ -33,6 +33,7 @@ export function DistributorMarquee() {
             height={brand.height}
             sizes="264px"
             loading="eager"
+            fetchPriority="low"
             className="h-auto w-48 shrink-0 rounded-2xl border border-[#d9e8ea] transition-colors hover:border-[#8cc9cd] sm:w-66"
           />
         ))}

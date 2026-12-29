@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { SkeletonImage } from "@/components/SkeletonImage";
 import { Check, Zap, Wrench } from "lucide-react";
 import { WaterBackdrop } from "@/components/WaterBackdrop";
 import { Navbar } from "@/components/Navbar";
@@ -15,12 +15,12 @@ export const metadata: Metadata = {
 };
 
 const PLANT_CAPACITIES = [
-  { cap: "100 LPH", img: "/images/products/industrial-ro-100.jpg", desc: "Compact enclosed-panel unit for laboratories, bakeries, and small production lines." },
-  { cap: "500 LPH", img: "/images/products/industrial-ro-500.jpg", desc: "Stainless-steel skid with vertical high-pressure pump for factories and clinics." },
-  { cap: "1000 LPH", img: "/images/products/industrial-ro-1000.jpg", desc: "Twin FRP pre-treatment vessels paired with SS instrumentation panel." },
-  { cap: "3000 LPH", img: "/images/products/industrial-ro-3000.jpg", desc: "Automatic system engineered for textiles, food processing, and institutions." },
-  { cap: "6000 LPH", img: "/images/products/industrial-ro-6000.jpg", desc: "High-capacity stainless steel RO plant scalable up to 20,000 LPH." },
-  { cap: "DM Plant", img: "/images/products/dm-plant.jpg", desc: "Removes total dissolved solids to produce ultra-pure, distilled-grade water." },
+  { cap: "100 LPH", img: "/images/product-cards/industrial-ro-100-card.webp", desc: "Compact enclosed-panel unit for laboratories, bakeries, and small production lines." },
+  { cap: "500 LPH", img: "/images/product-cards/industrial-ro-500-card.webp", desc: "Stainless-steel skid with vertical high-pressure pump for factories and clinics." },
+  { cap: "1000 LPH", img: "/images/product-cards/industrial-ro-1000-card.webp", desc: "Twin FRP pre-treatment vessels paired with SS instrumentation panel." },
+  { cap: "3000 LPH", img: "/images/product-cards/industrial-ro-3000-card.webp", desc: "Automatic system engineered for textiles, food processing, and institutions." },
+  { cap: "6000 LPH", img: "/images/product-cards/industrial-ro-6000-card.webp", desc: "High-capacity stainless steel RO plant scalable up to 20,000 LPH." },
+  { cap: "DM Plant", img: "/images/product-cards/dm-plant-card.webp", desc: "Removes total dissolved solids to produce ultra-pure, distilled-grade water." },
 ];
 
 export default function IndustrialSolutionsPage() {
@@ -55,12 +55,13 @@ export default function IndustrialSolutionsPage() {
               <div className="lg:col-span-6">
                 <div className="rounded-2xl overflow-hidden border border-[#d9e8ea] shadow-lg">
                   <div className="relative aspect-16/10">
-                    <Image
-                      src="/images/hero-industrial-ro.jpg"
+                    <SkeletonImage
+                      src="/images/home/hero-industrial-ro.jpg"
+                      sizes="(max-width: 1023px) calc(100vw - 50px), 600px"
                       alt="Industrial RO plant stainless steel skid"
                       fill
-                      priority
-                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      loading="eager"
+                      fetchPriority="high"
                       className="object-cover"
                     />
                   </div>
@@ -83,13 +84,14 @@ export default function IndustrialSolutionsPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {PLANT_CAPACITIES.map((p) => (
                 <div key={p.cap} className="card-aqua overflow-hidden flex flex-col">
-                  <div className="h-52 bg-[#f5fafa] border-b border-[#d9e8ea] p-4 flex items-center justify-center">
-                    <Image
+                  <div className="aspect-4/3 overflow-hidden border-b border-[#e3eeef] bg-white">
+                    <SkeletonImage
                       src={p.img}
+                      sizes="(max-width: 639px) calc(100vw - 34px), (max-width: 1023px) calc(50vw - 36px), 390px"
                       alt={`${p.cap} Industrial Plant`}
                       width={480}
-                      height={340}
-                      className="h-full w-full object-contain rounded-lg"
+                      height={360}
+                      className="h-full w-full object-cover"
                     />
                   </div>
                   <div className="p-6 flex-1 flex flex-col">
@@ -120,11 +122,11 @@ export default function IndustrialSolutionsPage() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               <div className="card-aqua overflow-hidden flex flex-col">
                 <div className="relative h-64 w-full bg-[#d9f0f0] border-b border-[#d9e8ea]">
-                  <Image
+                  <SkeletonImage
                     src="/images/products/etp-plant.jpg"
+                    sizes="(max-width: 1023px) calc(100vw - 50px), 600px"
                     alt="Effluent Treatment Plant ETP"
                     fill
-                    sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover"
                   />
                 </div>
@@ -157,11 +159,11 @@ export default function IndustrialSolutionsPage() {
 
               <div className="card-aqua overflow-hidden flex flex-col">
                 <div className="relative h-64 w-full bg-[#d9f0f0] border-b border-[#d9e8ea]">
-                  <Image
+                  <SkeletonImage
                     src="/images/products/stp-plant.jpg"
+                    sizes="(max-width: 1023px) calc(100vw - 50px), 600px"
                     alt="Sewage Treatment Plant STP"
                     fill
-                    sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover"
                   />
                 </div>
@@ -207,13 +209,14 @@ export default function IndustrialSolutionsPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="card-aqua p-6">
-                <div className="h-60 rounded-xl bg-[#f5fafa] border border-[#d9e8ea] p-3 flex items-center justify-center">
-                  <Image
-                    src="/images/products/heat-pump-racold.jpg"
+                <div className="aspect-4/3 overflow-hidden rounded-xl border border-[#d9e8ea] bg-white">
+                  <SkeletonImage
+                    src="/images/product-cards/heat-pump-racold-card.webp"
+                    sizes="(max-width: 767px) calc(100vw - 80px), (max-width: 1280px) calc(50vw - 80px), 546px"
                     alt="Ariston Racold Heat Pump, Only 30% Energy Consumption"
                     width={560}
                     height={420}
-                    className="h-full w-full object-contain rounded-lg"
+                    className="h-full w-full object-cover"
                   />
                 </div>
                 <div className="mt-5 space-y-2">
@@ -230,13 +233,14 @@ export default function IndustrialSolutionsPage() {
               </div>
 
               <div className="card-aqua p-6">
-                <div className="h-60 rounded-xl bg-[#f5fafa] border border-[#d9e8ea] p-3 flex items-center justify-center">
-                  <Image
-                    src="/images/products/heat-pump-aosmith.jpg"
+                <div className="aspect-4/3 overflow-hidden rounded-xl border border-[#d9e8ea] bg-white">
+                  <SkeletonImage
+                    src="/images/product-cards/heat-pump-aosmith-card.webp"
+                    sizes="(max-width: 767px) calc(100vw - 80px), (max-width: 1280px) calc(50vw - 80px), 546px"
                     alt="A.O. Smith HPA Series Heat Pump"
                     width={560}
                     height={420}
-                    className="h-full w-full object-contain rounded-lg"
+                    className="h-full w-full object-cover"
                   />
                 </div>
                 <div className="mt-5 space-y-2">
@@ -279,18 +283,20 @@ export default function IndustrialSolutionsPage() {
                   ))}
                 </div>
                 <div className="lg:col-span-6 grid grid-cols-2 gap-3">
-                  <div className="rounded-xl border border-[#d9e8ea] p-2 bg-[#f7fbfb]">
-                    <Image
+                  <div className="rounded-xl border border-[#d9e8ea] p-2 bg-white">
+                    <SkeletonImage
                       src="/images/products/spares-grid-left.jpg"
+                      sizes="(max-width: 1023px) calc(50vw - 70px), 260px"
                       alt="UF plants, high-pressure pumps, membrane housings, ozonators, UV lights"
                       width={420}
                       height={340}
                       className="w-full h-auto object-contain rounded-lg"
                     />
                   </div>
-                  <div className="rounded-xl border border-[#d9e8ea] p-2 bg-[#f7fbfb]">
-                    <Image
+                  <div className="rounded-xl border border-[#d9e8ea] p-2 bg-white">
+                    <SkeletonImage
                       src="/images/products/spares-grid-right.jpg"
+                      sizes="(max-width: 1023px) calc(50vw - 70px), 260px"
                       alt="Multiport valves, dosing pumps, SS tanks, chemicals, rotameters"
                       width={420}
                       height={340}

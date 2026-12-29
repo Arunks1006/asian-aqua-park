@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { SkeletonImage } from "@/components/SkeletonImage";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { ProductItem } from "@/lib/data";
@@ -8,32 +8,34 @@ import type { ProductItem } from "@/lib/data";
 export function ProductCard({
   product,
   onQuote,
+  eager = false,
 }: {
   product: ProductItem;
   onQuote: (productName: string) => void;
+  /** Load the picture straight away; for cards visible as soon as the page opens */
+  eager?: boolean;
 }) {
   return (
-    <article className="card-aqua group relative flex flex-col overflow-hidden h-full">
+    <article className="card-aqua card-offscreen group relative flex flex-col overflow-hidden h-full">
       {/* Image */}
-      <div className="relative h-56 w-full bg-[#f5fafa] border-b border-[#d9e8ea] flex items-center justify-center overflow-hidden">
+      <div className="relative aspect-4/3 w-full overflow-hidden border-b border-[#e3eeef] bg-white">
         {product.capacity && (
           <span className="absolute left-4 top-4 z-10 rounded-full bg-white/95 border border-[#d9e8ea] px-2.5 py-0.5 text-[11px] font-semibold text-[#16343b] shadow-2xs">
             {product.capacity}
           </span>
         )}
         {product.badge && (
-          <span className="absolute right-4 top-4 z-10 rounded-full bg-[#e6f5f5] px-2.5 py-0.5 text-[11px] font-semibold text-[#007c8c]">
+          <span className="absolute right-4 top-4 z-10 rounded-full bg-[#e6f5f5] px-2.5 py-0.5 text-[11px] font-semibold text-[#006a78]">
             {product.badge}
           </span>
         )}
-        <Image
-          src={product.image}
+        <SkeletonImage
+          src={product.cardImage ?? product.image}
           alt={product.name}
-          width={520}
-          height={360}
-          className={`h-full w-full ${
-            product.imageFit === "cover" ? "object-cover" : "object-contain p-5 mix-blend-multiply"
-          } transition-transform duration-500 ease-out group-hover:scale-[1.04]`}
+          fill
+          sizes="(max-width: 639px) calc(100vw - 34px), (max-width: 1023px) calc(50vw - 36px), 390px"
+          loading={eager ? "eager" : "lazy"}
+          className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
         />
       </div>
 

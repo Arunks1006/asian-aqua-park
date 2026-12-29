@@ -4,6 +4,7 @@ import { Check, Star } from "lucide-react";
 import { WaterBackdrop } from "@/components/WaterBackdrop";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { SkeletonFrame } from "@/components/SkeletonFrame";
 import { PhonePill, SectionHeader } from "@/components/BrandElements";
 import {
   COMPANY,
@@ -206,7 +207,7 @@ export default function AboutPage() {
               <div className="lg:col-span-7">
                 <div className="rounded-2xl border border-[#d9e8ea] overflow-hidden bg-[#f5fafa]">
                   <div className="relative aspect-video">
-                    <iframe
+                    <SkeletonFrame
                       src={`https://www.youtube.com/embed/${COMPANY.corporateVideoId}`}
                       title="Asian Aqua Park Corporate Video"
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"

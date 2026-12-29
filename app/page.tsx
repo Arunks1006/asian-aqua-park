@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import { SkeletonImage } from "@/components/SkeletonImage";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -12,6 +12,9 @@ import {
 } from "lucide-react";
 import { HeroDroplets } from "@/components/HeroDroplets";
 import { WaterBackdrop } from "@/components/WaterBackdrop";
+import { JsonLd } from "@/components/JsonLd";
+import { shareImageUrl } from "@/lib/cloudinary";
+import { SITE_URL } from "@/lib/site";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { PhonePill, SectionHeader } from "@/components/BrandElements";
@@ -40,55 +43,73 @@ const DIVISION_CARDS = [
     title: "Domestic RO Purifiers",
     desc: "Prolife Copper, Chrome Unique Mineral & Alkaline, Aqua 2090, LX One",
     href: "/products?cat=domestic",
-    image: "/images/products/domestic-prolife-copper.jpg",
+    image: "/images/product-cards/domestic-prolife-copper-card.webp",
   },
   {
     title: "Kent RO & UV Models",
     desc: "Pearl Star, Crystal Star, Kent Maxx, Under-Counter & Pearl Black",
     href: "/products?cat=kent",
-    image: "/images/products/kent-pearl-star.jpg",
+    image: "/images/product-cards/kent-pearl-star-card.webp",
   },
   {
     title: "Commercial RO Systems",
     desc: "25, 50 & 100 LPH Kelvin systems for hotels, hospitals & schools",
     href: "/products?cat=commercial",
-    image: "/images/products/commercial-50-lph.jpg",
+    image: "/images/product-cards/commercial-50-lph-card.webp",
   },
   {
     title: "Water Dispensers",
     desc: "Kelvin SS and Atlantis dispensers with hot, cold & normal water",
     href: "/products?cat=dispensers",
-    image: "/images/products/kelvin-ss-dispensers.jpg",
+    image: "/images/product-cards/kelvin-ss-dispensers-card.webp",
   },
   {
     title: "Water Softeners",
     desc: "Automatic, manual & salt-free softeners for hard borewell water",
     href: "/products?cat=softeners",
-    image: "/images/products/kelvin-water-softener.jpg",
+    image: "/images/product-cards/kelvin-water-softener-card.webp",
   },
   {
     title: "Industrial RO Plants",
     desc: "100 LPH to 20,000 LPH turnkey skids, vessels & full spares",
     href: "/industrial-solutions#industrial-ro",
-    image: "/images/products/industrial-ro-1000.jpg",
+    image: "/images/product-cards/industrial-ro-1000-card.webp",
   },
   {
     title: "Heat Pumps & Spares",
     desc: "Ariston/Racold & A.O. Smith heat pumps plus genuine plant spares",
     href: "/industrial-solutions#heat-pumps",
-    image: "/images/products/heat-pump-racold.jpg",
+    image: "/images/product-cards/heat-pump-racold-card.webp",
   },
   {
     title: "Kangen Water® & ETP/STP",
     desc: "Enagic Leveluk alkaline ionizers & turnkey wastewater treatment",
     href: "/kangen-water",
-    image: "/images/products/kangen-banner.jpg",
+    image: "/images/product-cards/kangen-banner-card.webp",
   },
 ];
+
+const BUSINESS = {
+  "@type": "LocalBusiness",
+  name: COMPANY.name,
+  description: COMPANY.tagline,
+  telephone: "+91" + COMPANY.phone.replace(/\s/g, ""),
+  ...(SITE_URL && { url: SITE_URL, image: shareImageUrl("/images/home/hero-domestic-ro.jpg") }),
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "26/206, Pitchampalayam Road, Near Sivan Theater, NBS Road",
+    addressLocality: "Tirupur",
+    addressRegion: "Tamil Nadu",
+    postalCode: "641602",
+    addressCountry: "IN",
+  },
+  areaServed: "Tamil Nadu",
+};
 
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={BUSINESS} />
       <Navbar />
 
       <main className="flex-1">
@@ -159,12 +180,13 @@ export default function HomePage() {
               <div className="lg:col-span-6">
                 <div className="relative rounded-3xl overflow-hidden border border-[#d9e8ea] bg-[#f5fafa]">
                   <div className="relative aspect-4/3">
-                    <Image
-                      src="/images/hero-domestic-ro.jpg"
+                    <SkeletonImage
+                      src="/images/home/hero-domestic-ro.jpg"
+                      sizes="(max-width: 1023px) calc(100vw - 50px), 590px"
                       alt="Modern domestic RO water purifier dispensing crystal-clear drinking water"
                       fill
-                      priority
-                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      loading="eager"
+                      fetchPriority="high"
                       className="object-cover"
                     />
                   </div>
@@ -232,13 +254,14 @@ export default function HomePage() {
                   href={div.href}
                   className="card-aqua group flex flex-col overflow-hidden"
                 >
-                  <div className="h-40 w-full bg-[#f5fafa] border-b border-[#d9e8ea] p-4 flex items-center justify-center overflow-hidden">
-                    <Image
+                  <div className="aspect-4/3 w-full overflow-hidden border-b border-[#e3eeef] bg-white">
+                    <SkeletonImage
                       src={div.image}
+                      sizes="(max-width: 639px) calc(100vw - 34px), (max-width: 1023px) calc(50vw - 36px), 290px"
                       alt={div.title}
-                      width={420}
-                      height={280}
-                      className="h-full w-full object-contain group-hover:scale-105 transition-transform duration-500"
+                      width={480}
+                      height={360}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
                   <div className="p-5 flex flex-1 flex-col">
@@ -342,11 +365,11 @@ export default function HomePage() {
               <div className="lg:col-span-6">
                 <div className="rounded-2xl overflow-hidden border border-[#d9e8ea]">
                   <div className="relative aspect-16/10">
-                    <Image
-                      src="/images/hero-industrial-ro.jpg"
+                    <SkeletonImage
+                      src="/images/home/hero-industrial-ro.jpg"
+                      sizes="(max-width: 1023px) calc(100vw - 50px), 590px"
                       alt="Stainless steel industrial RO water treatment plant with twin blue FRP vessels"
                       fill
-                      sizes="(max-width: 1024px) 100vw, 50vw"
                       className="object-cover"
                     />
                   </div>
@@ -411,8 +434,9 @@ export default function HomePage() {
 
                 <div className="lg:col-span-6">
                   <div className="rounded-2xl overflow-hidden border border-[#d9e8ea] bg-[#f5fafa]">
-                    <Image
+                    <SkeletonImage
                       src="/images/products/kangen-banner.jpg"
+                      sizes="(max-width: 1023px) calc(100vw - 80px), 540px"
                       alt="Enagic Kangen Water Leveluk K8 and SD501 machines"
                       width={760}
                       height={410}
@@ -437,11 +461,11 @@ export default function HomePage() {
               <div className="lg:col-span-6">
                 <div className="rounded-2xl overflow-hidden border border-[#d9e8ea]">
                   <div className="relative aspect-16/10">
-                    <Image
-                      src="/images/hero-wastewater-plant.jpg"
+                    <SkeletonImage
+                      src="/images/home/hero-wastewater-plant.jpg"
+                      sizes="(max-width: 1023px) calc(100vw - 50px), 590px"
                       alt="Modern ETP and STP wastewater treatment facility"
                       fill
-                      sizes="(max-width: 1024px) 100vw, 50vw"
                       className="object-cover"
                     />
                   </div>
@@ -495,22 +519,24 @@ export default function HomePage() {
                   </p>
                 </div>
                 <div className="mt-6 grid grid-cols-2 gap-3">
-                  <div className="rounded-xl bg-[#f7fbfb] border border-[#e3eeef] p-2">
-                    <Image
-                      src="/images/products/heat-pump-racold.jpg"
+                  <div className="overflow-hidden rounded-xl border border-[#e3eeef] bg-white">
+                    <SkeletonImage
+                      src="/images/product-cards/heat-pump-racold-card.webp"
+                      sizes="(max-width: 639px) calc(50vw - 50px), (max-width: 1023px) 20vw, 264px"
                       alt="Ariston Racold Heat Pump"
                       width={320}
                       height={240}
-                      className="h-36 w-full object-contain rounded-lg"
+                      className="aspect-4/3 w-full object-cover"
                     />
                   </div>
-                  <div className="rounded-xl bg-[#f7fbfb] border border-[#e3eeef] p-2">
-                    <Image
-                      src="/images/products/heat-pump-aosmith.jpg"
+                  <div className="overflow-hidden rounded-xl border border-[#e3eeef] bg-white">
+                    <SkeletonImage
+                      src="/images/product-cards/heat-pump-aosmith-card.webp"
+                      sizes="(max-width: 639px) calc(50vw - 50px), (max-width: 1023px) 20vw, 264px"
                       alt="A.O. Smith HPA Series Heat Pump"
                       width={320}
                       height={240}
-                      className="h-36 w-full object-contain rounded-lg"
+                      className="aspect-4/3 w-full object-cover"
                     />
                   </div>
                 </div>
@@ -535,22 +561,24 @@ export default function HomePage() {
                   </p>
                 </div>
                 <div className="mt-6 grid grid-cols-2 gap-3">
-                  <div className="rounded-xl bg-[#f7fbfb] border border-[#e3eeef] p-2">
-                    <Image
-                      src="/images/products/spares-grid-left.jpg"
+                  <div className="overflow-hidden rounded-xl border border-[#e3eeef] bg-white">
+                    <SkeletonImage
+                      src="/images/product-cards/spares-grid-left-card.webp"
+                      sizes="(max-width: 639px) calc(50vw - 50px), (max-width: 1023px) 20vw, 264px"
                       alt="UF plants, high pressure pumps, ozonators, UV lights"
                       width={320}
                       height={240}
-                      className="h-36 w-full object-contain rounded-lg"
+                      className="aspect-4/3 w-full object-cover"
                     />
                   </div>
-                  <div className="rounded-xl bg-[#f7fbfb] border border-[#e3eeef] p-2">
-                    <Image
-                      src="/images/products/spares-grid-right.jpg"
+                  <div className="overflow-hidden rounded-xl border border-[#e3eeef] bg-white">
+                    <SkeletonImage
+                      src="/images/product-cards/spares-grid-right-card.webp"
+                      sizes="(max-width: 639px) calc(50vw - 50px), (max-width: 1023px) 20vw, 264px"
                       alt="Multiport valves, dosing pumps, membranes, rotameters"
                       width={320}
                       height={240}
-                      className="h-36 w-full object-contain rounded-lg"
+                      className="aspect-4/3 w-full object-cover"
                     />
                   </div>
                 </div>

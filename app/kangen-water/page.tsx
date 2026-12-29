@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { SkeletonImage } from "@/components/SkeletonImage";
 import { Check, Flame, Zap, Clock, IndianRupee } from "lucide-react";
 import { WaterBackdrop } from "@/components/WaterBackdrop";
 import { Navbar } from "@/components/Navbar";
@@ -48,12 +48,14 @@ export default function KangenWaterPage() {
               </div>
               <div className="lg:col-span-6">
                 <div className="rounded-2xl overflow-hidden border border-[#d9e8ea] bg-[#f5fafa]">
-                  <Image
+                  <SkeletonImage
                     src="/images/products/kangen-banner.jpg"
+                    sizes="(max-width: 1023px) calc(100vw - 80px), 540px"
                     alt="Kangen Water Leveluk K8 Enagic Ionizer Machines"
                     width={960}
                     height={520}
-                    priority
+                    loading="eager"
+                    fetchPriority="high"
                     className="w-full h-auto object-cover"
                   />
                 </div>
@@ -114,8 +116,9 @@ export default function KangenWaterPage() {
                 Cooking with Alkaline Water
               </h3>
               <div className="rounded-xl overflow-hidden border border-[#d9e8ea] bg-[#f7fbfb] p-2">
-                <Image
+                <SkeletonImage
                   src="/images/products/kangen-ph-benefits.jpg"
+                  sizes="(max-width: 767px) calc(100vw - 80px), (max-width: 1280px) calc(50vw - 80px), 530px"
                   alt="pH scale comparison from acidic to neutral to alkaline wellness"
                   width={680}
                   height={354}
@@ -139,8 +142,9 @@ export default function KangenWaterPage() {
                 Leveluk SD501 Output Range
               </h3>
               <div className="rounded-xl overflow-hidden border border-[#d9e8ea] bg-[#f7fbfb] p-2">
-                <Image
+                <SkeletonImage
                   src="/images/products/kangen-sd501-ph.jpg"
+                  sizes="(max-width: 767px) calc(100vw - 80px), (max-width: 1280px) calc(50vw - 80px), 530px"
                   alt="Leveluk SD501 pH output range from 2.5 pH to 11.5 pH"
                   width={680}
                   height={354}

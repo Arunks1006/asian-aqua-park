@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import Image from "next/image";
+import { SkeletonImage } from "@/components/SkeletonImage";
 import { SectionHeader } from "./BrandElements";
 
 export interface RingLogo {
@@ -199,7 +199,7 @@ export function LogoRing({
                 : "border-[#d9e8ea]"
             }`}
           >
-            <Image
+            <SkeletonImage
               src={logo.image}
               alt={logo.capacity ? `${logo.name}, ${logo.capacity}` : logo.name}
               width={logo.width}
