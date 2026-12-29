@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { SiteImage } from "@/components/SiteImage";
+import { PRODUCT_PHOTO_SIZES, SiteImage, preloadPhoto } from "@/components/SiteImage";
 import { SkeletonImage } from "@/components/SkeletonImage";
 import { WHITE_BACKGROUND_PHOTOS } from "@/lib/white-background-photos";
 
@@ -31,7 +31,7 @@ export function ProductGallery({ images, name }: { images: string[]; name: strin
           fill
           loading="eager"
           fetchPriority="high"
-          sizes="(max-width: 1023px) calc(100vw - 34px), 580px"
+          sizes={PRODUCT_PHOTO_SIZES}
           className={`object-contain ${onWhite ? "p-4 sm:p-6" : ""}`}
         />
       </div>
@@ -43,6 +43,7 @@ export function ProductGallery({ images, name }: { images: string[]; name: strin
               key={src}
               type="button"
               onClick={() => setActive(index)}
+              onPointerEnter={() => preloadPhoto(src, PRODUCT_PHOTO_SIZES)}
               aria-label={`Show photo ${index + 1}`}
               aria-pressed={index === active}
               className={`relative aspect-square overflow-hidden rounded-xl border-2 bg-white transition-colors ${

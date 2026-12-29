@@ -1,6 +1,7 @@
 "use client";
 
 import { SkeletonImage } from "@/components/SkeletonImage";
+import { PRODUCT_PHOTO_SIZES, preloadPhoto } from "@/components/SiteImage";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { ProductItem } from "@/lib/data";
@@ -16,7 +17,13 @@ export function ProductCard({
   eager?: boolean;
 }) {
   return (
-    <article className="card-aqua card-offscreen group relative flex flex-col overflow-hidden h-full">
+    <article
+      onPointerEnter={(event) => {
+        // Not on touch, where this also fires when a scroll starts on the card
+        if (event.pointerType === "mouse") preloadPhoto(product.image, PRODUCT_PHOTO_SIZES);
+      }}
+      className="card-aqua card-offscreen group relative flex flex-col overflow-hidden h-full"
+    >
       {/* Image */}
       <div className="relative aspect-4/3 w-full overflow-hidden border-b border-[#e3eeef] bg-white">
         {product.capacity && (

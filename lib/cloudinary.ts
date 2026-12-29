@@ -17,9 +17,19 @@ function publicId(src: string) {
   return encodeURIComponent(src.slice(src.lastIndexOf("/") + 1).replace(/\.[^.]+$/, ""));
 }
 
-/** Loader for next/image. "eco" is about 16% smaller than plain q_auto and looks the same here. */
+function resized(format: string, src: string, width: number) {
+  // "eco" is noticeably smaller than plain q_auto and looks the same here
+  return `${CLOUDINARY_ORIGIN}/${CLOUD_NAME}/image/upload/${format},c_limit,w_${width},q_auto:eco/${publicId(src)}`;
+}
+
+/** Loader for next/image: Cloudinary picks a format that the visitor's browser can show. */
 export function cloudinaryLoader({ src, width }: { src: string; width: number }) {
-  return `${CLOUDINARY_ORIGIN}/${CLOUD_NAME}/image/upload/f_auto,c_limit,w_${width},q_auto:eco/${publicId(src)}`;
+  return resized("f_auto", src, width);
+}
+
+/** Always AVIF, about a third smaller again. Only for browsers known to support it. */
+export function avifLoader({ src, width }: { src: string; width: number }) {
+  return resized("f_avif", src, width);
 }
 
 /** Full JPG address for link previews and search engines, which may not read newer formats. */

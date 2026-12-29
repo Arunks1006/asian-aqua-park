@@ -8,9 +8,10 @@ const nextConfig: NextConfig = {
   images: {
     // AVIF first (smallest), WebP for browsers without it
     formats: ["image/avif", "image/webp"],
-    // The largest photo is 1344px wide, so nothing above 1920 is needed
-    deviceSizes: [480, 640, 750, 828, 1080, 1200, 1920],
-    imageSizes: [32, 48, 64, 96, 128, 192, 256, 320, 384],
+    // The largest photo is 1344px wide, so nothing above 1920 is needed. The list is short
+    // because Cloudinary prepares each size on its first request, which is slower.
+    deviceSizes: [480, 640, 828, 1200, 1920],
+    imageSizes: [64, 128, 192, 256, 384],
     // 60 is for soft backgrounds and tiny previews
     qualities: [60, 75],
     // 31 days: give a replaced picture a new file name so visitors see it
